@@ -86,6 +86,19 @@ main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);min-height
 .node.vis circle.ring{stroke:var(--ink);stroke-width:1.2px;opacity:.4}
 .node.sel circle.ring{stroke:var(--c);stroke-width:2.5px;opacity:1}
 .node.new circle.core{stroke:#f5b400;stroke-width:3px}
+.node.prev circle.core{fill:color-mix(in srgb,var(--c) 32%,var(--bg));stroke:var(--c);stroke-width:1.6px;stroke-dasharray:2.4 1.6;vector-effect:non-scaling-stroke}
+.node.prev text{fill:var(--mute)}
+.edge.prev{stroke-dasharray:3 4}
+.dot.pd{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c)}
+.mu{color:var(--mute)}
+.body p.mu{font-size:14px;margin-top:22px}
+.ptag{display:inline-block;height:20px;line-height:18px;box-sizing:border-box;font-family:"IBM Plex Sans",sans-serif;font-size:11.5px;font-weight:500;color:var(--mute);border:1px dashed var(--mute);border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+#pers button.fut{font-style:italic;color:var(--mute)}
+#pers button.fut[aria-pressed=true]{color:var(--bg)}
+#prevbtn .pdot{width:10px;height:10px;border-radius:50%;border:1.6px dashed currentColor;box-sizing:border-box;flex:none}
+#prevbtn[aria-pressed=true]{border-style:solid;color:var(--ink)}
+#prevbtn[aria-pressed=false]{opacity:.6}
+.vem a{border-style:dashed}
 .node text{font-family:"IBM Plex Sans",sans-serif;font-weight:500;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-linejoin:round;pointer-events:none}
 .node.big text{font-weight:600}
 .region{font-family:"IBM Plex Sans",sans-serif;font-weight:600;fill:var(--c);opacity:.28;pointer-events:none;text-anchor:middle}
@@ -209,6 +222,7 @@ a.wl:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
  <nav class="bar" aria-label="Visão e filtros">
   <div class="rowwrap"><div class="row">
    <div class="seg" id="mode"><button data-m="area" aria-pressed="true">Por área</button><button data-m="periodo" aria-pressed="false">Por período</button></div>
+   <button class="chip ghost" id="prevbtn" aria-pressed="true" hidden title="Mostrar ou esconder as prévias das disciplinas que você ainda vai cursar"><span class="pdot"></span>Prévias</button>
    <div class="seg" id="pers"></div>
    <button class="chip ghost" id="idxbtn">Índice</button>
   </div></div>
@@ -223,7 +237,7 @@ a.wl:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
   <section class="map" id="map" aria-label="Mapa de conexões">
    <svg id="svg" role="img" aria-label="Grafo das notas e suas ligações"></svg>
    <div class="ctl"><button id="zin" aria-label="Aproximar">+</button><button id="zout" aria-label="Afastar">−</button><button id="zfit" aria-label="Ver mapa inteiro">⤢</button></div>
-   <div class="legend" id="legend">Toque num ponto para abrir a nota. Arraste e aproxime para explorar.</div>
+   <div class="legend" id="legend">Toque num ponto para abrir a nota. Arraste e aproxime para explorar.<span id="lgprev"> Tracejado: prévia do que vem pela frente.</span></div>
    <div class="peek" id="peek"><b id="pk-t"></b><p id="pk-r"></p><button id="pk-go">Ler nota</button></div>
   </section>
   <section class="reader" id="reader"><article id="note"><p class="fallback">Carregando o mapa…</p></article></section>
@@ -239,10 +253,11 @@ const KIND={inicio:"início",periodo:"período",mapa:"mapa da disciplina",racioc
 const BIG=["inicio","periodo","raciocinio"];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const isMobile=()=>matchMedia("(max-width:900px)").matches;
-let N=[],byId={},COL={},AREAS=[],MAXP=12,maxSeen=5,manifest={},news=[],newIds=new Set();
+let N=[],byId={},COL={},AREAS=[],MAXP=12,maxSeen=5,PMAX=5,showPrev=store.get("cm-prev",true),manifest={},news=[],newIds=new Set();
 let MAT=null,matPromise=null,updatesData=[];
 let visited=new Set(store.get("cm-visited",store.get("cm5p-visited",[]))),selA=new Set(store.get("cm-areas",[])),fMode=store.get("cm-fmode","so"),perF=0,mode=store.get("cm-mode","area"),cur=null,G=null;
 const ordP=p=>`${p}º período`;
+const isPrev=n=>!!n&&(n.k==="previa"||!!n.fut);
 
 async function getJSON(u){const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw new Error(u);return r.json()}
 async function boot(){
@@ -252,18 +267,21 @@ async function boot(){
  const base=await getJSON(manifest.notes[0]);
  AREAS=base.areas;AREAS.forEach(a=>COL[a.n]=a.c);MAXP=base.maxPeriod||12;
  N=base.notes;
+ const merge=(d,upd)=>{
+  (d.notes||[]).forEach(n=>{const i=N.findIndex(x=>x.id===n.id);if(i>=0)N[i]=n;else N.push(n);if(upd)newIds.add(n.id)});
+  (d.areas||[]).forEach(a=>{if(!COL[a.n]){AREAS.push(a);COL[a.n]=a.c}});
+  Object.entries(d.patch||{}).forEach(([id,p])=>{const n=N.find(x=>x.id===id);if(!n)return;
+   (p.l||[]).forEach(x=>{if(!n.l.includes(x))n.l.push(x)});(p.s||[]).forEach(x=>n.s.push(x));(p.m||[]).forEach(x=>{n.m=n.m||[];if(!n.m.includes(x))n.m.push(x)})})};
+ for(const f of manifest.notes.slice(1)){try{merge(await getJSON(f),false)}catch(e){}}
  for(const u of manifest.updates||[]){
-  try{const d=await getJSON(u.f);updatesData.push(d);news.push(u);
-   (d.notes||[]).forEach(n=>{const i=N.findIndex(x=>x.id===n.id);if(i>=0)N[i]=n;else N.push(n);newIds.add(n.id)});
-   (d.areas||[]).forEach(a=>{if(!COL[a.n]){AREAS.push(a);COL[a.n]=a.c}});
-   Object.entries(d.patch||{}).forEach(([id,p])=>{const n=N.find(x=>x.id===id);if(!n)return;
-    (p.l||[]).forEach(x=>{if(!n.l.includes(x))n.l.push(x)});(p.s||[]).forEach(x=>n.s.push(x));(p.m||[]).forEach(x=>{n.m=n.m||[];if(!n.m.includes(x))n.m.push(x)})});
-  }catch(e){}
+  try{const d=await getJSON(u.f);updatesData.push(d);news.push(u);merge(d,true)}catch(e){}
  }
  N.forEach(n=>{n.b=[];byId[n.id]=n});
  N.forEach(n=>{n.l=n.l.filter(x=>byId[x]);n.l.forEach(t=>{if(!byId[t].b.includes(n.id))byId[t].b.push(n.id)})});
  N.forEach(n=>{n.plain=norm(n.t+" "+n.g.join(" ")+" "+n.r+" "+n.h.replace(/<[^>]+>/g," "))});
- maxSeen=Math.max(5,...N.flatMap(n=>n.p||[]));
+ const realP=new Set(N.filter(n=>!isPrev(n)&&n.k!=="inicio").flatMap(n=>n.p||[]));
+ N.forEach(n=>{if(n.fut&&(n.p||[]).some(p=>realP.has(p)))delete n.fut});
+ maxSeen=Math.max(5,...realP);PMAX=Math.max(maxSeen,...N.filter(n=>isPrev(n)).flatMap(n=>n.p||[]));
  buildBar();updateProg();
  try{G=buildGraph()}catch(e){console.error(e);$("#map").innerHTML='<p class="fallback">Não foi possível desenhar o mapa aqui. Use o índice.</p>'}
  route();addEventListener("hashchange",route);
@@ -400,8 +418,12 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));if(h==="indi
 
 function buildBar(){
  $("#mode").querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.m===mode);b.onclick=()=>{mode=b.dataset.m;store.set("cm-mode",mode);$("#mode").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));G&&G.setMode(mode)}});
- let ph=`<button data-p="0" aria-pressed="true">Todos</button>`;for(let p=1;p<=maxSeen;p++)ph+=`<button data-p="${p}" aria-pressed="false">${p}º</button>`;
- $("#pers").innerHTML=ph;
+ renderPers();
+ const pb=$("#prevbtn");pb.hidden=PMAX<=maxSeen;pb.setAttribute("aria-pressed",showPrev);$("#lgprev").hidden=PMAX<=maxSeen||!showPrev;
+ pb.onclick=()=>{showPrev=!showPrev;store.set("cm-prev",showPrev);pb.setAttribute("aria-pressed",showPrev);$("#lgprev").hidden=!showPrev;
+  if(!showPrev&&perF>maxSeen)perF=0;renderPers();G&&G.filter();updateProg();
+  toast(showPrev?"Prévias à mostra: o que vem do 6º período em diante.":"Prévias escondidas.");
+  if(location.hash.slice(1)==="indice")showIndex();else if(cur)open(cur)};
  $("#pers").onclick=e=>{const b=e.target.closest("button");if(!b)return;perF=+b.dataset.p;$("#pers").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));G&&G.filter();if(location.hash.slice(1)==="indice")showIndex()};
  $("#idxbtn").onclick=()=>{location.hash="indice"};
  $("#chips").innerHTML=AREAS.filter(a=>a.n!=="Início").map(a=>`<button class="chip" data-a="${esc(a.n)}" style="--c:${a.c}"><span class="dot"></span>${esc(a.n)}</button>`).join("");
@@ -426,7 +448,8 @@ function applyAreas(first){
  $("#clr").hidden=!selA.size;
  if(!first){G&&G.filter();if(location.hash.slice(1)==="indice")showIndex()}
 }
-function updateProg(){$("#prog").textContent=`${visited.size} de ${N.length} notas abertas`}
+function renderPers(){let ph=`<button data-p="0" aria-pressed="${!perF}">Todos</button>`;for(let p=1;p<=(showPrev?PMAX:maxSeen);p++)ph+=`<button data-p="${p}" class="${p>maxSeen?"fut":""}" aria-pressed="${perF===p}"${p>maxSeen?' title="Prévia"':""}>${p}º</button>`;$("#pers").innerHTML=ph}
+function updateProg(){const R=N.filter(n=>!isPrev(n));$("#prog").textContent=`${R.filter(n=>visited.has(n.id)).length} de ${R.length} notas abertas`}
 const dotHTML=c=>`<span class="dot" style="--c:${c}"></span>`;
 const extIcon='<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>';
 
@@ -434,7 +457,9 @@ function open(id){
  const n=byId[id];if(!n)return;cur=id;
  visited.add(id);store.set("cm-visited",[...visited]);updateProg();
  if(id!=="inicio"){lastNote={id,t:Date.now()};store.set("cm-last",lastNote)}touch();
- const c=COL[n.a]||"#888",fwd=new Set(n.l),rel=n.b.filter(x=>x!=="inicio"&&!fwd.has(x)).map(x=>byId[x]);
+ const c=COL[n.a]||"#888",fwd=new Set(n.l),pv=isPrev(n);
+ const rel=n.b.filter(x=>x!=="inicio"&&!fwd.has(x)).map(x=>byId[x]).filter(x=>pv||!isPrev(x));
+ const vem=pv||!showPrev?[]:[...new Set([...n.l,...n.b])].map(x=>byId[x]).filter(x=>isPrev(x)&&x.id!==n.id).sort((a,b)=>(a.p[0]-b.p[0])||(a.pk==="disc"?-1:0)-(b.pk==="disc"?-1:0)||a.t.localeCompare(b.t,"pt"));
  document.title=`${n.t} · Cérebro médico`;
  const per=(n.p||[]).length?` · ${n.p.map(p=>p+"º").join(", ")} período`:"";
  let newsHTML="";
@@ -442,11 +467,12 @@ function open(id){
  if(id==="inicio"&&news.length){newsHTML+=`<div class="news"><b>Novidades do Drive</b><ul>${news.slice(-5).reverse().map(u=>`<li>${esc(u.d)}: ${esc(u.s)}</li>`).join("")}</ul></div>`}
  $("#note").innerHTML=`
   <div class="topnav">${id!=="inicio"?'<button data-go="inicio">Início</button>':''}<button data-go="indice">Índice</button></div>
-  <div class="crumbs"><span class="pill" style="--c:${c}">${dotHTML(c)}${esc(n.a)}</span><span>${esc(n.k==="conceito"||n.k==="mapa"?n.d:KIND[n.k]||n.k)}${esc(per)}</span></div>
+  <div class="crumbs"><span class="pill" style="--c:${c}">${dotHTML(c)}${esc(n.a)}</span><span>${esc(n.k==="previa"?"Prévia · "+n.d:n.k==="conceito"||n.k==="mapa"?n.d:KIND[n.k]||n.k)}${esc(per)}</span>${pv?'<span class="ptag">prévia</span>':""}</div>
   <h1>${esc(n.t)}</h1>${n.r?`<p class="lead">${esc(n.r)}</p>`:""}${newsHTML}
   <div class="body">${n.h.replace(/<table>/g,'<div class="tbl"><table>').replace(/<\/table>/g,"</table></div>")}</div>
   <div class="side">
-   ${rel.length?`<h2>Também aparece em</h2><div class="links">${rel.map(x=>`<a href="#${x.id}">${dotHTML(COL[x.a])}${esc(x.t)}</a>`).join("")}</div>`:""}
+   ${vem.length?`<h2>Vem pela frente</h2><p class="mu" style="margin:-4px 0 8px">Disciplinas futuras em que este tema volta.</p><div class="links vem">${vem.map(x=>`<a href="#${x.id}"><span class="dot pd" style="--c:${COL[x.a]}"></span>${esc(x.t)}</a>`).join("")}</div>`:""}
+   ${rel.length?`<h2>Também aparece em</h2><div class="links">${rel.map(x=>`<a href="#${x.id}">${isPrev(x)?`<span class="dot pd" style="--c:${COL[x.a]}"></span>`:dotHTML(COL[x.a])}${esc(x.t)}</a>`).join("")}</div>`:""}
    ${n.s&&n.s.length?`<h2>Fontes no seu Drive</h2><ul class="src">${n.s.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${extIcon}${esc(t)}</a></li>`).join("")}</ul>`:""}
    ${n.m?`<div id="mats"><h2>Materiais no Drive</h2><p class="fallback" style="padding:0">Carregando…</p></div>`:""}
   </div>`;
@@ -489,17 +515,22 @@ function showIndex(){
  cur=null;G&&G.select(null);document.title="Índice · Cérebro médico";
  const L=(f)=>N.filter(f).sort((a,b)=>a.t.localeCompare(b.t,"pt")).map(n=>`<li><a href="#${n.id}" class="${visited.has(n.id)?"seen":""}">${esc(n.t)}</a></li>`).join("");
  let html=areaOK("Raciocínio clínico")?`<h3>${dotHTML(COL["Raciocínio clínico"])}Raciocínio clínico</h3><ul>${L(n=>n.k==="raciocinio")}</ul>`:"";
- for(let p=1;p<=maxSeen;p++){
+ for(let p=1;p<=(showPrev?PMAX:maxSeen);p++){
   if(perF&&p!==perF)continue;
   const maps=N.filter(n=>n.k==="mapa"&&n.p&&n.p[0]===p).sort((a,b)=>a.t.localeCompare(b.t,"pt"));
   let ph="";
   maps.forEach(m=>{const items=N.filter(n=>n.k==="conceito"&&n.p&&n.p[0]===p&&n.d===m.d&&areaOK(n.a));
    if(!areaOK(m.a)&&!items.length)return;
    ph+=`<h4><a href="#${m.id}">${esc(m.t)}</a></h4>${items.length?`<ul>${items.sort((a,b)=>a.t.localeCompare(b.t,"pt")).map(n=>`<li><a href="#${n.id}" class="${visited.has(n.id)?"seen":""}">${esc(n.t)}</a></li>`).join("")}</ul>`:""}`});
-  if(ph||!selA.size)html+=`<h3><a href="#${N.find(n=>n.k==="periodo"&&n.p[0]===p)?.id||""}">${ordP(p)}</a></h3>`+ph;
+  let pp="";
+  if(showPrev)N.filter(n=>n.k==="previa"&&n.pk==="disc"&&n.p[0]===p).forEach(d=>{const ms=N.filter(n=>n.k==="previa"&&n.pk==="mod"&&n.p[0]===p&&n.d===d.d&&areaOK(n.a));if(!areaOK(d.a)&&!ms.length)return;
+   const sh=t=>esc(t.replace(/^Prévia \d+º · /,""));
+   pp+=`<h4><a href="#${d.id}">${sh(d.t)}</a></h4>${ms.length?`<ul>${ms.map(n=>`<li><a href="#${n.id}" class="${visited.has(n.id)?"seen":""}">${sh(n.t)}</a></li>`).join("")}</ul>`:""}`});
+  const hub=N.find(n=>n.k==="periodo"&&n.p[0]===p);
+  if(ph||pp||!selA.size)html+=`<h3><a href="#${hub?.id||""}">${ordP(p)}</a>${p>maxSeen?'<span class="ptag">prévia</span>':""}</h3>`+ph+(ph&&pp?'<p class="mu">Prévias</p>':"")+pp;
  }
  const fdesc=[selA.size?(fMode==="so"?"só ":"sem ")+[...selA].join(", "):"",perF?ordP(perF):""].filter(Boolean).join(" · ");
- $("#note").innerHTML=`<div class="topnav"><button data-go="inicio">Início</button></div><div class="crumbs"><span>${N.length} notas · ${visited.size} já abertas</span></div><h1>Índice</h1>${fdesc?`<p class="lead">Filtro ativo: ${esc(fdesc)}. <button class="linkbtn" id="idxclr">Ver tudo</button></p>`:""}<div class="idx">${html||'<p class="fallback" style="padding:0">Nenhuma nota com esse filtro.</p>'}</div>`;
+ $("#note").innerHTML=`<div class="topnav"><button data-go="inicio">Início</button></div><div class="crumbs"><span>${N.filter(n=>!isPrev(n)).length} notas · ${N.filter(n=>!isPrev(n)&&visited.has(n.id)).length} já abertas${showPrev&&PMAX>maxSeen?` · ${N.filter(n=>n.k==="previa").length} prévias`:""}</span></div><h1>Índice</h1>${fdesc?`<p class="lead">Filtro ativo: ${esc(fdesc)}. <button class="linkbtn" id="idxclr">Ver tudo</button></p>`:""}<div class="idx">${html||'<p class="fallback" style="padding:0">Nenhuma nota com esse filtro.</p>'}</div>`;
  const ic=$("#idxclr");if(ic)ic.onclick=()=>{selA.clear();perF=0;$("#pers").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.p==="0"));applyAreas()};
  $("#note").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
  $("#reader").scrollTop=0;
@@ -513,12 +544,12 @@ q.addEventListener("input",async()=>{
  const v=norm(q.value.trim());if(v.length<2){res.classList.remove("on");return}
  const terms=v.split(/\s+/);
  hits=N.map(n=>{const t=norm(n.t);let s=0;for(const w of terms){if(t.includes(w))s+=t.startsWith(w)?12:8;else if(n.g.some(g=>norm(g).includes(w)))s+=4;else if(n.plain.includes(w))s+=Math.min(n.plain.split(w).length-1,6)*.6;else return null}
-  if(n.k!=="conceito"&&n.k!=="raciocinio")s-=.5;return{n,s}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,8);
+  if(n.k!=="conceito"&&n.k!=="raciocinio")s-=.5;if(isPrev(n)){if(!showPrev)return null;s-=1}return{n,s}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,8);
  const M=MAT||await loadMaterials();mhits=M.items.filter(it=>terms.every(w=>it.n.includes(w))).slice(0,6);
  act=0;renderHits();
 });
 function renderHits(){
- let h=hits.length?`<div class="grp">Notas</div>`+hits.map((x,i)=>`<button class="${i===act?"act":""}" data-id="${x.n.id}">${dotHTML(COL[x.n.a])}<span><b>${esc(x.n.t)}</b><small>${esc(x.n.d)}</small></span></button>`).join(""):"";
+ let h=hits.length?`<div class="grp">Notas</div>`+hits.map((x,i)=>`<button class="${i===act?"act":""}" data-id="${x.n.id}">${dotHTML(COL[x.n.a])}<span><b>${esc(x.n.t)}</b><small>${esc(isPrev(x.n)?"Prévia · "+(x.n.d||"")+" · "+ordP(x.n.p[0]):x.n.d)}</small></span></button>`).join(""):"";
  if(mhits.length)h+=`<div class="grp">Arquivos no Drive</div>`+mhits.map(it=>`<a href="${esc(it[2])}" target="_blank" rel="noopener">${extIcon.replace("<svg",'<svg style="width:16px;height:16px;flex:none;margin-top:3px;stroke:var(--mute)"')}<span><b>${esc(it[1])}</b><small>${esc((MAT.folders[it[0]]||{}).label||"")}</small></span></a>`).join("");
  res.innerHTML=h||'<div class="grp">Nada encontrado</div>';res.classList.add("on");
 }
@@ -540,7 +571,7 @@ function buildGraph(){
  N.forEach(n=>n.l.forEach(t=>{const k=[n.id,t].sort().join("|");if(!seen.has(k)){seen.add(k);links.push({s:n.id,t})}}));
  const deg={},nb={};nodes.forEach(o=>{deg[o.id]=0;nb[o.id]=new Set([o.id])});
  links.forEach(l=>{deg[l.s]++;deg[l.t]++;nb[l.s].add(l.t);nb[l.t].add(l.s)});
- nodes.forEach(o=>{const k=o.n.k;o.r=k==="inicio"?16:k==="periodo"?12:k==="raciocinio"?10:k==="mapa"?8:4+Math.sqrt(deg[o.id]||1)*1.3});
+ nodes.forEach(o=>{const k=o.n.k;o.r=k==="previa"?(o.n.pk==="disc"?7:3.5+Math.sqrt(deg[o.id]||1)*1.1):k==="inicio"?16:k==="periodo"?12:k==="raciocinio"?10:k==="mapa"?8:4+Math.sqrt(deg[o.id]||1)*1.3});
  const fp=o=>o.n.p&&o.n.p.length?Math.min(...o.n.p):0;
  /* layout por área */
  const areas=AREAS.map(a=>a.n).filter(a=>a!=="Início"&&a!=="Raciocínio clínico"),asp=W()/H(),fx=Math.min(1.25,Math.max(.62,asp)),fy=Math.min(1.1,Math.max(.72,1/asp)),R=760,anc={};
@@ -577,16 +608,16 @@ function buildGraph(){
  /* desenho */
  const g=svg.append("g");
  const lanesG=g.append("g").attr("class","lanes");
- const laneData=d3.range(1,MAXP+1).map(p=>({p,future:!N.some(n=>(n.p||[]).includes(p))}));
+ const laneData=d3.range(1,MAXP+1).map(p=>({p,future:!N.some(n=>!isPrev(n)&&(n.p||[]).includes(p)),prev:N.some(n=>n.k==="previa"&&(n.p||[]).includes(p))}));
  const lanes=lanesG.selectAll("g").data(laneData).join("g").attr("class",d=>"lane"+(d.future?" future":""));
  lanes.append("rect").attr("x",d=>laneX(d.p)-LW/2+12).attr("y",top-10).attr("width",LW-24).attr("height",bottom-top+30).attr("rx",18);
  lanes.append("text").attr("class","t").attr("x",d=>laneX(d.p)).attr("y",top-24).text(d=>ordP(d.p));
- lanes.filter(d=>d.future).append("text").attr("class","sub").attr("x",d=>laneX(d.p)).attr("y",top+30).text("em breve");
+ lanes.filter(d=>d.future).append("text").attr("class","sub").attr("x",d=>laneX(d.p)).attr("y",top+30).text(d=>d.prev&&showPrev?"prévia":"em breve");
  const regions=g.append("g").selectAll("text").data(areas).join("text").attr("class","region").style("--c",a=>COL[a]).text(a=>a);
  const placeRegions=()=>regions.each(function(a){const L=nodes.filter(o=>o.n.a===a);if(!L.length)return;d3.select(this).attr("x",d3.mean(L,o=>o.ax)).attr("y",d3.min(L,o=>o.ay)-30)});
  placeRegions();
- const E=g.append("g").selectAll("line").data(E2).join("line").attr("class","edge");
- const V=g.append("g").selectAll("g").data(nodes).join("g").attr("class",d=>"node"+(BIG.includes(d.n.k)?" big":"")+(newIds.has(d.id)?" new":"")).style("--c",d=>COL[d.n.a]);
+ const E=g.append("g").selectAll("line").data(E2).join("line").attr("class",d=>"edge"+(isPrev(d.s.n)||isPrev(d.t.n)?" prev":""));
+ const V=g.append("g").selectAll("g").data(nodes).join("g").attr("class",d=>"node"+(BIG.includes(d.n.k)?" big":"")+(newIds.has(d.id)?" new":"")+(isPrev(d.n)?" prev":"")).style("--c",d=>COL[d.n.a]);
  V.append("circle").attr("class","ring").attr("r",d=>d.r+3.5);
  V.append("circle").attr("class","core").attr("r",d=>d.r).attr("fill",d=>COL[d.n.a]||"#888");
  V.append("text").attr("text-anchor","middle").text(d=>d.n.t.replace("Raciocínio clínico — ",""));
@@ -597,7 +628,7 @@ function buildGraph(){
  const zoom=d3.zoom().scaleExtent([.12,4]).on("zoom",e=>{g.attr("transform",e.transform);k=e.transform.k;labels()});
  svg.call(zoom).on("dblclick.zoom",null);
  const hint=()=>{$("#legend").style.opacity=0};svg.on("pointerdown.hint",hint);
- const vis=o=>areaOK(o.n.a)&&(!perF||o.n.k==="inicio"||o.n.k==="raciocinio"||(o.n.p||[]).includes(perF));
+ const vis=o=>(showPrev||!isPrev(o.n))&&!(mode==="area"&&o.n.fut)&&areaOK(o.n.a)&&(!perF||o.n.k==="inicio"||o.n.k==="raciocinio"||(o.n.p||[]).includes(perF));
  function box(xs,pad){return[d3.min(xs,o=>o.x)-pad[0],d3.max(xs,o=>o.x)+pad[0],d3.min(xs,o=>o.y)-pad[1],d3.max(xs,o=>o.y)+pad[1]]}
  function zoomTo([x0,x1,y0,y1],maxS=1.6,dur=0){let s=Math.min(W()/(x1-x0),H()/(y1-y0),maxS);s=Math.max(s,.12);
   const t=d3.zoomIdentity.translate(W()/2-s*(x0+x1)/2,H()/2-s*(y0+y1)/2).scale(s);(dur?svg.transition().duration(dur):svg).call(zoom.transform,t)}
@@ -607,13 +638,22 @@ function buildGraph(){
  function labels(){const mob=isMobile(),z=Math.max(k,.05);
   regions.style("font-size",Math.min(16/z,60)+"px").style("display",a=>mode==="area"&&areaOK(a)?null:"none");
   lanesG.style("display",mode==="periodo"?null:"none");
-  lanesG.selectAll("text.t").style("font-size",Math.min(14/z,48)+"px");lanesG.selectAll("text.sub").style("font-size",Math.min(12/z,40)+"px");
+  lanesG.selectAll("text.t").style("font-size",Math.min(14/z,48)+"px");lanesG.selectAll("text.sub").style("font-size",Math.min(12/z,40)+"px").text(d=>d.prev&&showPrev?"prévia":"em breve");
   V.select("text").style("font-size",d=>((BIG.includes(d.n.k)?12.5:d.n.k==="mapa"?12:11.5)/z)+"px").style("stroke-width",(3.5/z)+"px").attr("dy",d=>-d.r-5/z)
    .style("display",d=>{if(!vis(d))return"none";const big=BIG.includes(d.n.k);
-    if(sel)return nb[sel].has(d.id)&&(big||d.n.k==="mapa"||k>.55||d.id===sel)?null:"none";
+    const mp=d.n.k==="mapa"||d.n.pk==="disc";if(sel)return nb[sel].has(d.id)&&(big||mp||k>.55||d.id===sel)?null:"none";
     if(d.n.k==="inicio"||(mode==="periodo"&&d.n.k==="periodo"))return"none";
     if(mob&&big&&k<.6)return"none";
-    return big||(d.n.k==="mapa"&&k>(mob?.75:.55))||(k>(mob?1.9:1.3))?null:"none"})}
+    return big||(mp&&k>(mob?.75:.55))||(k>(mob?1.9:1.3))?null:"none"});
+  if(!declT)declT=requestAnimationFrame(declutter)}
+ let declT=0;
+ function declutter(){declT=0;const shown=[];V.select("text").each(function(d){if(this.style.display!=="none")shown.push([this,d])});
+  const pri=d=>d.id===sel?0:d.n.k==="inicio"?1:d.n.k==="periodo"?2:d.n.k==="raciocinio"?3:(d.n.k==="mapa"||d.n.pk==="disc")?4:5;
+  shown.sort((a,b)=>pri(a[1])-pri(b[1]));const boxes=[];
+  if(mode==="periodo")lanesG.selectAll("text").each(function(){const r=this.getBoundingClientRect();if(r.width)boxes.push(r)});
+  for(const[el,d]of shown){const r=el.getBoundingClientRect();if(!r.width)continue;
+   if(boxes.some(b=>r.left<b.right+3&&r.right>b.left-3&&r.top<b.bottom+1&&r.bottom>b.top-1)){el.style.display="none";continue}
+   boxes.push(r)}}
  function paint(){
   V.classed("vis",d=>visited.has(d.id)).classed("sel",d=>d.id===sel).style("display",d=>vis(d)?null:"none");
   E.style("display",d=>vis(d.s)&&vis(d.t)?null:"none");

@@ -1,10 +1,10 @@
 /* Cérebro médico: funciona sem internet com a última versão que abriu.
    Página e dados: rede primeiro (para receber as atualizações da madrugada), cópia guardada se estiver offline.
    Bibliotecas, ícones e fontes: cópia guardada primeiro. GitHub API e Drive passam direto. */
-const V = "cm-v1";
+const V = "cm-v2";
 const CORE = ["./", "index.html", "manifest.webmanifest", "vendor/d3.min.js", "vendor/qrcode.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png",
-  "data/manifest.json", "data/base.json", "data/materials.json"];
+  "data/manifest.json", "data/base.json", "data/previa.json", "data/materials.json"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
