@@ -298,7 +298,7 @@ let MAT=null,matPromise=null,updatesData=[];
 let visited=new Set(store.get("cm-visited",store.get("cm5p-visited",[]))),selA=new Set(store.get("cm-areas",[])),fMode=store.get("cm-fmode","so"),perF=0,mode=store.get("cm-mode","area"),cur=null,G=null;
 const ordP=p=>`${p}º período`;
 const isPrev=n=>!!n&&(n.k==="previa"||!!n.fut);
-const gone=n=>!!n&&n.k==="previa"&&!!n.x;
+const gone=n=>!!n&&n.k==="previa"&&!!n.out;
 
 async function getJSON(u){const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw new Error(u);return r.json()}
 async function boot(){
@@ -323,6 +323,9 @@ async function boot(){
  const realP=new Set(N.filter(n=>!isPrev(n)&&n.k!=="inicio").flatMap(n=>n.p||[]));
  N.forEach(n=>{if(n.fut&&(n.p||[]).some(p=>realP.has(p)))delete n.fut});
  maxSeen=Math.max(5,...realP);PMAX=Math.max(maxSeen,...N.filter(n=>isPrev(n)).flatMap(n=>n.p||[]));
+ /* prévia substituída: pelo material real (x), por período já passado (p) ou por todos os módulos já terem notas (m) */
+ const PV=N.filter(n=>n.k==="previa");PV.forEach(n=>{n.out=n.x?"x":(n.p&&n.p[0]<maxSeen)?"p":""});
+ PV.filter(n=>n.pk==="disc"&&!n.out).forEach(n=>{const ms=PV.filter(m=>m.pk==="mod"&&m.p[0]===n.p[0]&&m.d===n.d);if(ms.length&&ms.every(m=>m.out))n.out="m"});
  buildBar();updateProg();
  try{G=buildGraph()}catch(e){console.error(e);$("#map").innerHTML='<p class="fallback">Não foi possível desenhar o mapa aqui. Use o índice.</p>'}
  route();addEventListener("hashchange",route);
@@ -572,7 +575,7 @@ function open(id){
  const per=(n.p||[]).length?` · ${n.p.map(p=>p+"º").join(", ")} período`:"";
  let newsHTML="";
  if(id==="inicio")newsHTML+=contHTML()+prepCard();
- if(gone(n)){const rl=n.l.map(x=>byId[x]).filter(x=>x&&!isPrev(x)&&x.p.includes(n.p[0]));newsHTML+=`<div class="subst">O material de verdade desta disciplina já chegou ao seu Drive, então esta prévia foi substituída.${rl.length?` Veja as notas: ${rl.map(x=>`<a class="wl" href="#${x.id}" style="--c:${COL[x.a]}">${esc(x.t)}</a>`).join(", ")}.`:""}</div>`}
+ if(gone(n)){const rl=n.l.map(x=>byId[x]).filter(x=>x&&!isPrev(x)&&x.p.includes(n.p[0]));newsHTML+=`<div class="subst">${n.out==="p"?"Você já passou deste período, então esta prévia saiu do mapa.":n.out==="m"?"Todos os temas desta disciplina já têm notas feitas com o seu material, então esta prévia saiu do mapa.":"O material de verdade deste tema já chegou ao seu Drive, então esta prévia foi substituída."}${rl.length?` Veja as notas: ${rl.map(x=>`<a class="wl" href="#${x.id}" style="--c:${COL[x.a]}">${esc(x.t)}</a>`).join(", ")}.`:""}</div>`}
  if(id==="inicio"&&news.length){newsHTML+=`<div class="news"><b>Novidades do Drive</b><ul>${news.slice(-5).reverse().map(u=>`<li>${esc(u.d)}: ${esc(u.s)}</li>`).join("")}</ul></div>`}
  $("#note").innerHTML=`
   <div class="topnav">${id!=="inicio"?'<button data-go="inicio">Início</button>':''}<button data-go="indice">Índice</button></div>
