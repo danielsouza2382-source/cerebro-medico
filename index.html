@@ -91,6 +91,45 @@ main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);min-height
 .edge.prev{stroke-dasharray:3 4}
 .dot.pd{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c)}
 .mu{color:var(--mute)}
+#prepbtn svg{width:16px;height:16px;stroke:currentColor}
+#prepbtn[aria-pressed=true]{border:1px solid #2c9a52;color:var(--ink);background:color-mix(in srgb,#2c9a52 10%,var(--bg))}
+@media(max-width:520px){#prevbtn .lbl{display:none}}
+@media(max-width:400px){#prepbtn svg{display:none}#mode button{padding:0 9px}#prepbtn,#prevbtn{padding:0 9px}}
+.prepc{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:12px 14px;border:1px solid #2c9a52;border-radius:12px;background:color-mix(in srgb,#2c9a52 8%,var(--bg));font:14.5px/1.4 "IBM Plex Sans",sans-serif;color:var(--ink);text-decoration:none}
+.prepc svg{flex:none;width:22px;height:22px;stroke:#2c9a52}
+.prepc b{display:block}.prepc span{color:var(--mute)}
+.prep{font-family:"IBM Plex Sans",sans-serif}
+.pbox{border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px 0 18px;background:var(--panel)}
+.pbox .cd{font-size:15px;line-height:1.5}
+.pbox input[type=date]{margin-top:8px;height:36px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--bg);color:var(--ink);font:inherit}
+.pbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:12px 0 6px}.pbar i{display:block;height:100%;background:#2c9a52;transition:width .25s}
+.pbox p{margin:0;font-size:13.5px}
+.wk{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;background:var(--bg)}
+.wk.now{border-color:#2c9a52;box-shadow:0 0 0 1px #2c9a52}
+.wk>summary{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
+.wk>summary::-webkit-details-marker{display:none}
+.wk .wn{font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.wk .wn em{font-style:normal;color:#2c9a52;margin-left:6px}
+.wk .wt{font-size:16.5px;font-weight:600;line-height:1.3;grid-column:1;color:var(--ink)}
+.wk .wp{grid-column:2;grid-row:1/3;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:12px;padding:4px 9px;white-space:nowrap;color:var(--mute)}
+.wk .wp.ok{color:#fff;background:#2c9a52;border-color:#2c9a52}
+.wk .in{padding:0 14px 14px}
+.pm{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.pm h3{font-size:17px;margin:2px 0 2px;font-weight:600}
+.pm h3 a{color:var(--ink)}
+.pm>p.mu{margin:0 0 4px;font-size:14px}
+.pm h4{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:16px 0 4px}
+.tk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;line-height:1.4;cursor:pointer}
+.tk input{flex:none;width:19px;height:19px;margin:1px 0 0;accent-color:#2c9a52;cursor:pointer}
+.tk>span{flex:1;min-width:0}
+.tk.on>span{color:var(--mute);text-decoration:line-through}
+.tk .go{flex:none;font-size:13.5px;white-space:nowrap;color:var(--acc);padding-top:1px}
+.pm .qa{gap:8px}.pm .qi{padding:10px 12px}.pm .qi .q{font-weight:500;font-size:15px}
+.pm .qi .qsrc{margin:-4px 0 8px;font-size:12.5px}
+.pm .mats a{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:14.5px;color:var(--ink)}
+.desafio{background:var(--panel);border-radius:10px;padding:8px 12px;margin-top:14px}
+.desafio .tk{padding:4px 0}
+.subst{border:1px dashed var(--mute);border-radius:12px;padding:12px 14px;margin:0 0 16px;font:14.5px/1.5 "IBM Plex Sans",sans-serif}
 .body p.mu{font-size:14px;margin-top:22px}
 .ptag{display:inline-block;height:20px;line-height:18px;box-sizing:border-box;font-family:"IBM Plex Sans",sans-serif;font-size:11.5px;font-weight:500;color:var(--mute);border:1px dashed var(--mute);border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
 #pers button.fut{font-style:italic;color:var(--mute)}
@@ -222,7 +261,8 @@ a.wl:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
  <nav class="bar" aria-label="Visão e filtros">
   <div class="rowwrap"><div class="row">
    <div class="seg" id="mode"><button data-m="area" aria-pressed="true">Por área</button><button data-m="periodo" aria-pressed="false">Por período</button></div>
-   <button class="chip ghost" id="prevbtn" aria-pressed="true" hidden title="Mostrar ou esconder as prévias das disciplinas que você ainda vai cursar"><span class="pdot"></span>Prévias</button>
+   <button class="chip ghost" id="prepbtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Prepare-se</span></button>
+   <button class="chip ghost" id="prevbtn" aria-pressed="true" aria-label="Prévias" hidden title="Mostrar ou esconder as prévias das disciplinas que você ainda vai cursar"><span class="pdot"></span><span class="lbl">Prévias</span></button>
    <div class="seg" id="pers"></div>
    <button class="chip ghost" id="idxbtn">Índice</button>
   </div></div>
@@ -253,11 +293,12 @@ const KIND={inicio:"início",periodo:"período",mapa:"mapa da disciplina",racioc
 const BIG=["inicio","periodo","raciocinio"];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const isMobile=()=>matchMedia("(max-width:900px)").matches;
-let N=[],byId={},COL={},AREAS=[],MAXP=12,maxSeen=5,PMAX=5,showPrev=store.get("cm-prev",true),manifest={},news=[],newIds=new Set();
+let N=[],byId={},COL={},AREAS=[],MAXP=12,maxSeen=5,PMAX=5,PREP=null,TASKS=store.get("cm-tasks",{}),showPrev=store.get("cm-prev",true),manifest={},news=[],newIds=new Set();
 let MAT=null,matPromise=null,updatesData=[];
 let visited=new Set(store.get("cm-visited",store.get("cm5p-visited",[]))),selA=new Set(store.get("cm-areas",[])),fMode=store.get("cm-fmode","so"),perF=0,mode=store.get("cm-mode","area"),cur=null,G=null;
 const ordP=p=>`${p}º período`;
 const isPrev=n=>!!n&&(n.k==="previa"||!!n.fut);
+const gone=n=>!!n&&n.k==="previa"&&!!n.x;
 
 async function getJSON(u){const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw new Error(u);return r.json()}
 async function boot(){
@@ -269,8 +310,8 @@ async function boot(){
  N=base.notes;
  const merge=(d,upd)=>{
   (d.notes||[]).forEach(n=>{const i=N.findIndex(x=>x.id===n.id);if(i>=0)N[i]=n;else N.push(n);if(upd)newIds.add(n.id)});
-  (d.areas||[]).forEach(a=>{if(!COL[a.n]){AREAS.push(a);COL[a.n]=a.c}});
-  Object.entries(d.patch||{}).forEach(([id,p])=>{const n=N.find(x=>x.id===id);if(!n)return;
+  (d.areas||[]).forEach(a=>{if(!COL[a.n]){AREAS.push(a);COL[a.n]=a.c}});if(d.prep)PREP=d.prep;
+  Object.entries(d.patch||{}).forEach(([id,p])=>{const n=N.find(x=>x.id===id);if(!n)return;if(p.x)n.x=1;
    (p.l||[]).forEach(x=>{if(!n.l.includes(x))n.l.push(x)});(p.s||[]).forEach(x=>n.s.push(x));(p.m||[]).forEach(x=>{n.m=n.m||[];if(!n.m.includes(x))n.m.push(x)})})};
  for(const f of manifest.notes.slice(1)){try{merge(await getJSON(f),false)}catch(e){}}
  for(const u of manifest.updates||[]){
@@ -314,12 +355,15 @@ async function sync(){
    if(r.ok){const j=await r.json();sha=j.sha;try{remote=Object.assign(remote,JSON.parse(b64d(j.content)))}catch(e){}}
    else if(r.status!==404)throw new Error("HTTP "+r.status);
    const before=visited.size,lb=JSON.stringify(lastNote);
+   let tch=false;Object.entries(remote.tasks||{}).forEach(([k,v])=>{const l=TASKS[k];if(Array.isArray(v)&&(!l||v[1]>l[1])){TASKS[k]=v;tch=true}});
+   if(tch){store.set("cm-tasks",TASKS);if(location.hash.slice(1)==="preparar")showPrep(true)}
+   const tasksSame=JSON.stringify(Object.entries(TASKS).sort())===JSON.stringify(Object.entries(remote.tasks||{}).sort());
    (remote.visited||[]).forEach(x=>visited.add(x));lastNote=newer(lastNote,remote.last);
    if(visited.size!==before){store.set("cm-visited",[...visited]);updateProg();G&&G.refresh();if(location.hash.slice(1)==="indice")showIndex()}
    if(JSON.stringify(lastNote)!==lb){store.set("cm-last",lastNote);const ce=$("#note .cont");if(cur==="inicio"){const h=contHTML();if(ce)ce.outerHTML=h||"";else if(h)$("#note .lead")?.insertAdjacentHTML("afterend",h)}}
    const rv=new Set(remote.visited||[]);
-   if(rv.size===visited.size&&[...visited].every(x=>rv.has(x))&&JSON.stringify(lastNote)===JSON.stringify(remote.last||null))break;
-   const body={visited:[...visited].sort(),last:lastNote,updated:new Date().toISOString()};
+   if(rv.size===visited.size&&[...visited].every(x=>rv.has(x))&&JSON.stringify(lastNote)===JSON.stringify(remote.last||null)&&tasksSame)break;
+   const body={visited:[...visited].sort(),last:lastNote,tasks:TASKS,updated:new Date().toISOString()};
    const w=await gh(c,"/contents/"+SYNC_FILE,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Cérebro médico: progresso",content:b64e(JSON.stringify(body,null,1)),...(sha?{sha}:{})})});
    if(w.ok)break;
    if(w.status===401||w.status===403){setSync("auth");return}
@@ -392,6 +436,69 @@ $("#instbtn").onclick=async()=>{
  if(deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(e){}deferredPrompt=null;showInst();return}
  openDlg(`<h2 tabindex="-1" autofocus>Instalar no iPhone ou iPad</h2><ol><li>Abra este endereço no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li><li>Escolha <b>Adicionar à Tela de Início</b> e confirme.</li></ol><p>O Cérebro passa a abrir como app, em tela cheia, e funciona sem internet com a última versão que você abriu.</p><div class="acts"><button class="btn" data-close>Entendi</button></div>`)};
 $("#syncbtn").onclick=()=>syncDialog();
+
+/* ---------- aba Prepare-se: roteiro de férias para o próximo período ---------- */
+function prepTarget(){const tp=maxSeen+1;return N.some(n=>n.k==="previa"&&n.pk==="mod"&&n.p[0]===tp&&!gone(n))?tp:0}
+function prepCard(){const tp=prepTarget();if(!tp)return"";const ids=prepTaskIds();const d=ids.filter(t=>taskOn(t)).length;
+ return `<a class="prepc" href="#preparar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><div><b>Prepare-se para o ${tp}º período</b><span>Um roteiro por semanas para as férias: o que revisar, testar e pesquisar antes das aulas${ids.length?` · ${d} de ${ids.length} tarefas feitas`:""}.</span></div></a>`}
+const taskOn=id=>!!(TASKS[id]&&TASKS[id][0]);
+function setTask(id,v){TASKS[id]=[v?1:0,Date.now()];store.set("cm-tasks",TASKS);touch()}
+const shortT=t=>t.replace(/^Prévia \d+º · /,"");
+const scholar=q=>"https://scholar.google.com.br/scholar?hl=pt-BR&q="+encodeURIComponent(q);
+const gsearch=q=>"https://www.google.com/search?q="+encodeURIComponent(q);
+function qaPairs(h){const t=document.createElement("div");t.innerHTML=h||"";qaify(t);return[...t.querySelectorAll(".qi")].map(q=>[q.querySelector(".q")?.innerHTML,q.querySelector(".a")?.innerHTML]).filter(x=>x[0]&&x[1])}
+function prepWeeks(tp){const mods=N.filter(n=>n.k==="previa"&&n.pk==="mod"&&n.p[0]===tp&&!gone(n));
+ let ws=PREP&&PREP.p===tp?PREP.weeks.map(w=>({t:w.t,m:w.m.map(i=>byId[i]).filter(x=>x&&!gone(x)),d:w.d})).filter(w=>w.m.length):[];
+ const inW=new Set(ws.flatMap(w=>w.m.map(x=>x.id)));mods.filter(m=>!inW.has(m.id)).forEach(m=>ws.push({t:shortT(m.t),m:[m],d:""}));return ws}
+function prepRev(m){return m.l.map(x=>byId[x]).filter(x=>x&&!isPrev(x)&&(x.k==="conceito"||x.k==="raciocinio")).slice(0,6)}
+function prepTaskIds(){const tp=prepTarget();if(!tp)return[];const out=[];prepWeeks(tp).forEach((w,i)=>{w.m.forEach(m=>{prepRev(m).forEach(x=>out.push(`r:${m.id}:${x.id}`));(m.pq||[]).forEach((b,j)=>out.push(`b:${m.id}:${j}`));(m.ref||[]).forEach((r,j)=>out.push(`l:${m.id}:${j}`))});if(w.d)out.push(`d:${tp}:${i}`)});return out}
+function showPrep(keep){
+ const tp=prepTarget();if(!tp){open("inicio");return}
+ cur=null;G&&G.select(null);document.title=`Prepare o ${tp}º · Cérebro médico`;
+ const ws=prepWeeks(tp),day=864e5,today=new Date();today.setHours(0,0,0,0);
+ let p0=store.get("cm-plan0-"+tp,null);if(!p0){const m=new Date(today);m.setDate(m.getDate()-((m.getDay()+6)%7));p0=m.getFullYear()+"-"+String(m.getMonth()+1).padStart(2,"0")+"-"+String(m.getDate()).padStart(2,"0");store.set("cm-plan0-"+tp,p0)}
+ const base=new Date(p0+"T00:00:00"),curW=Math.floor((today-base)/(7*day));
+ const userD=store.get("cm-inicio-"+tp,""),startStr=userD||(PREP&&PREP.p===tp?PREP.inicio:"");
+ const start=startStr?new Date(startStr+"T00:00:00"):null,days=start?Math.round((start-today)/day):null;
+ const fd=d=>d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}),fl=d=>d.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"});
+ const linkify=t=>{let h=esc(t);N.filter(n=>n.k==="raciocinio").forEach(n=>{h=h.split(esc(n.t)).join(`<a class="wl" href="#${n.id}" style="--c:${COL[n.a]}">${esc(n.t)}</a>`)});return h};
+ const W=[];
+ const html=ws.map((w,i)=>{const ids=[];
+  const T=(id,label,extra)=>{ids.push(id);const on=taskOn(id);return `<label class="tk${on?" on":""}"><input type="checkbox" data-t="${id}"${on?" checked":""}><span>${label}</span>${extra||""}</label>`};
+  const mods=w.m.map(m=>{const rev=prepRev(m),pq=[];rev.forEach(x=>{if(pq.length<2){const q=qaPairs(x.h)[0];if(q)pq.push([q[0],q[1],x])}});
+   const mats=[...new Map(rev.flatMap(x=>x.s||[]).map(s=>[s[1],s])).values()].slice(0,4);
+   const qa=[...(m.q||[]).map(q=>`<div class="qi"><p class="q">${esc(q[0])}</p><details><summary>Ver resposta</summary><div class="a">${esc(q[1])}</div></details></div>`),
+     ...pq.map(q=>`<div class="qi"><p class="q">${q[0]}</p><p class="mu qsrc">Da nota <a href="#${q[2].id}">${esc(q[2].t)}</a></p><details><summary>Ver resposta</summary><div class="a">${q[1]}</div></details></div>`)];
+   return `<section class="pm"><h3><a href="#${m.id}">${esc(shortT(m.t))}</a></h3><p class="mu">${esc(m.r)}</p>
+    ${rev.length?`<h4>Revisar antes</h4>${rev.map(x=>T(`r:${m.id}:${x.id}`,`<a href="#${x.id}">${esc(x.t)}</a>`)).join("")}`:""}
+    ${qa.length?`<h4>Teste-se</h4><div class="qa">${qa.join("")}</div>`:""}
+    ${(m.pq||[]).length?`<h4>Para pesquisar</h4>${m.pq.map((b,j)=>T(`b:${m.id}:${j}`,esc(b[0]),`<a class="go" href="${scholar(b[1])}" target="_blank" rel="noopener">Buscar ↗</a>`)).join("")}`:""}
+    ${(m.ref||[]).length?`<h4>Leitura de referência</h4>${m.ref.map((r,j)=>T(`l:${m.id}:${j}`,esc(r[0]),`<a class="go" href="${gsearch(r[1])}" target="_blank" rel="noopener">Achar ↗</a>`)).join("")}`:""}
+    ${mats.length?`<h4>Seus materiais no Drive</h4><ul class="src">${mats.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${extIcon}${esc(s[0])}</a></li>`).join("")}</ul>`:""}</section>`}).join("");
+  const ch=w.d?`<div class="desafio">${T(`d:${tp}:${i}`,`<b>Desafio da semana:</b> ${linkify(w.d)}`)}</div>`:"";
+  W.push(ids);const d0=new Date(base.getTime()+7*i*day),d1=new Date(d0.getTime()+6*day),dn=ids.filter(taskOn).length;
+  const now=i===curW,op=now||(curW<0&&i===0)||(curW>=ws.length&&i===ws.length-1);
+  return `<details class="wk${now?" now":""}" data-w="${i}"${op?" open":""}><summary><span class="wn">Semana ${i+1} · ${fd(d0)} a ${fd(d1)}${now?"<em>esta semana</em>":""}</span><span class="wt">${esc(w.t)}</span><span class="wp${dn===ids.length&&ids.length?" ok":""}">${dn}/${ids.length}</span></summary><div class="in">${mods}${ch}</div></details>`}).join("");
+ const all=W.flat(),done=all.filter(taskOn).length,pct=all.length?Math.round(done/all.length*100):0;
+ const cd=start?(days>1?`Faltam <b>${days} dias</b> para as aulas`:days===1?"As aulas começam <b>amanhã</b>":days===0?"As aulas começam <b>hoje</b>":"O período já começou"):"Escolha a data de início das aulas";
+ $("#note").innerHTML=`<div class="topnav"><button data-go="inicio">Início</button><button data-go="indice">Índice</button></div>
+  <div class="crumbs"><span>Preparação · ${tp}º período</span><span class="ptag">prévia</span></div>
+  <h1>Prepare-se para o ${tp}º período</h1>
+  <p class="lead">Um roteiro para as férias, uma semana por bloco de disciplinas: revise o que vai voltar, teste-se e pesquise os temas antes das aulas. As tarefas marcadas ficam salvas${conn()?" e sincronizam entre os seus aparelhos":" neste aparelho"}.</p>
+  <div class="prep"><div class="pbox"><div class="cd">${cd}${start?` <span class="mu">(${fl(start)}${userD?"":", data estimada"})</span>`:""} <button class="linkbtn" id="chgd">mudar data</button></div>
+   <input type="date" id="dtin" value="${startStr}" hidden aria-label="Data de início das aulas">
+   <div class="pbar"><i style="width:${pct}%"></i></div><p class="mu" id="ptot">${done} de ${all.length} tarefas feitas</p></div>
+   ${html}
+   <p class="mu" style="font-size:13.5px">Tudo aqui vem das prévias, montadas a partir do mapa de aulas, e das suas próprias notas. Os botões "Buscar" abrem o Google Acadêmico, e os de "Achar", uma busca pelo documento oficial.</p></div>`;
+ $("#note").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+ $("#chgd").onclick=()=>{const i=$("#dtin");i.hidden=!i.hidden;if(!i.hidden)i.focus()};
+ $("#dtin").onchange=e=>{if(e.target.value){store.set("cm-inicio-"+tp,e.target.value);showPrep(true)}};
+ $("#note").onchange=e=>{const c=e.target.closest("input[data-t]");if(!c)return;setTask(c.dataset.t,c.checked);c.parentElement.classList.toggle("on",c.checked);
+  const dn=all.filter(taskOn).length;$("#ptot").textContent=`${dn} de ${all.length} tarefas feitas`;$(".pbar i").style.width=(all.length?Math.round(dn/all.length*100):0)+"%";
+  const wk=c.closest(".wk");if(wk){const ids=W[+wk.dataset.w],x=ids.filter(taskOn).length,el=wk.querySelector(".wp");el.textContent=`${x}/${ids.length}`;el.classList.toggle("ok",x===ids.length)}};
+ if(!keep){const r=$("#reader");if(isMobile())r.scrollIntoView({block:"start"});else r.scrollTop=0}
+}
+
 window.__cm={sync:()=>sync(),code:()=>{const c=conn();return c?b64u(JSON.stringify({r:c.repo,t:c.token})):null}};
 function appInit(){
  if(!APP)return;
@@ -414,7 +521,7 @@ function loadMaterials(){
  return matPromise;
 }
 
-function route(){const h=decodeURIComponent(location.hash.slice(1));if(h==="indice"){showIndex();return}open(byId[h]?h:"inicio")}
+function route(){const h=decodeURIComponent(location.hash.slice(1));$("#prepbtn").setAttribute("aria-pressed",h==="preparar");if(h==="indice"){showIndex();return}if(h==="preparar"){showPrep();return}open(byId[h]?h:"inicio")}
 
 function buildBar(){
  $("#mode").querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.m===mode);b.onclick=()=>{mode=b.dataset.m;store.set("cm-mode",mode);$("#mode").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));G&&G.setMode(mode)}});
@@ -426,6 +533,7 @@ function buildBar(){
   if(location.hash.slice(1)==="indice")showIndex();else if(cur)open(cur)};
  $("#pers").onclick=e=>{const b=e.target.closest("button");if(!b)return;perF=+b.dataset.p;$("#pers").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));G&&G.filter();if(location.hash.slice(1)==="indice")showIndex()};
  $("#idxbtn").onclick=()=>{location.hash="indice"};
+ const tp=prepTarget(),qb=$("#prepbtn");qb.hidden=!tp;if(tp){qb.querySelector("span").textContent=`Prepare o ${tp}º`;qb.onclick=()=>{location.hash="preparar"}}
  $("#chips").innerHTML=AREAS.filter(a=>a.n!=="Início").map(a=>`<button class="chip" data-a="${esc(a.n)}" style="--c:${a.c}"><span class="dot"></span>${esc(a.n)}</button>`).join("");
  [...selA].forEach(a=>{if(!COL[a])selA.delete(a)});
  $("#chips").onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;const a=b.dataset.a;selA.has(a)?selA.delete(a):selA.add(a);applyAreas()};
@@ -459,11 +567,12 @@ function open(id){
  if(id!=="inicio"){lastNote={id,t:Date.now()};store.set("cm-last",lastNote)}touch();
  const c=COL[n.a]||"#888",fwd=new Set(n.l),pv=isPrev(n);
  const rel=n.b.filter(x=>x!=="inicio"&&!fwd.has(x)).map(x=>byId[x]).filter(x=>pv||!isPrev(x));
- const vem=pv||!showPrev?[]:[...new Set([...n.l,...n.b])].map(x=>byId[x]).filter(x=>isPrev(x)&&x.id!==n.id).sort((a,b)=>(a.p[0]-b.p[0])||(a.pk==="disc"?-1:0)-(b.pk==="disc"?-1:0)||a.t.localeCompare(b.t,"pt"));
+ const vem=pv||!showPrev?[]:[...new Set([...n.l,...n.b])].map(x=>byId[x]).filter(x=>isPrev(x)&&!gone(x)&&x.id!==n.id).sort((a,b)=>(a.p[0]-b.p[0])||(a.pk==="disc"?-1:0)-(b.pk==="disc"?-1:0)||a.t.localeCompare(b.t,"pt"));
  document.title=`${n.t} · Cérebro médico`;
  const per=(n.p||[]).length?` · ${n.p.map(p=>p+"º").join(", ")} período`:"";
  let newsHTML="";
- if(id==="inicio")newsHTML+=contHTML();
+ if(id==="inicio")newsHTML+=contHTML()+prepCard();
+ if(gone(n)){const rl=n.l.map(x=>byId[x]).filter(x=>x&&!isPrev(x)&&x.p.includes(n.p[0]));newsHTML+=`<div class="subst">O material de verdade desta disciplina já chegou ao seu Drive, então esta prévia foi substituída.${rl.length?` Veja as notas: ${rl.map(x=>`<a class="wl" href="#${x.id}" style="--c:${COL[x.a]}">${esc(x.t)}</a>`).join(", ")}.`:""}</div>`}
  if(id==="inicio"&&news.length){newsHTML+=`<div class="news"><b>Novidades do Drive</b><ul>${news.slice(-5).reverse().map(u=>`<li>${esc(u.d)}: ${esc(u.s)}</li>`).join("")}</ul></div>`}
  $("#note").innerHTML=`
   <div class="topnav">${id!=="inicio"?'<button data-go="inicio">Início</button>':''}<button data-go="indice">Índice</button></div>
@@ -523,7 +632,7 @@ function showIndex(){
    if(!areaOK(m.a)&&!items.length)return;
    ph+=`<h4><a href="#${m.id}">${esc(m.t)}</a></h4>${items.length?`<ul>${items.sort((a,b)=>a.t.localeCompare(b.t,"pt")).map(n=>`<li><a href="#${n.id}" class="${visited.has(n.id)?"seen":""}">${esc(n.t)}</a></li>`).join("")}</ul>`:""}`});
   let pp="";
-  if(showPrev)N.filter(n=>n.k==="previa"&&n.pk==="disc"&&n.p[0]===p).forEach(d=>{const ms=N.filter(n=>n.k==="previa"&&n.pk==="mod"&&n.p[0]===p&&n.d===d.d&&areaOK(n.a));if(!areaOK(d.a)&&!ms.length)return;
+  if(showPrev)N.filter(n=>n.k==="previa"&&n.pk==="disc"&&n.p[0]===p&&!gone(n)).forEach(d=>{const ms=N.filter(n=>n.k==="previa"&&n.pk==="mod"&&n.p[0]===p&&n.d===d.d&&areaOK(n.a)&&!gone(n));if(!areaOK(d.a)&&!ms.length)return;
    const sh=t=>esc(t.replace(/^Prévia \d+º · /,""));
    pp+=`<h4><a href="#${d.id}">${sh(d.t)}</a></h4>${ms.length?`<ul>${ms.map(n=>`<li><a href="#${n.id}" class="${visited.has(n.id)?"seen":""}">${sh(n.t)}</a></li>`).join("")}</ul>`:""}`});
   const hub=N.find(n=>n.k==="periodo"&&n.p[0]===p);
@@ -544,7 +653,7 @@ q.addEventListener("input",async()=>{
  const v=norm(q.value.trim());if(v.length<2){res.classList.remove("on");return}
  const terms=v.split(/\s+/);
  hits=N.map(n=>{const t=norm(n.t);let s=0;for(const w of terms){if(t.includes(w))s+=t.startsWith(w)?12:8;else if(n.g.some(g=>norm(g).includes(w)))s+=4;else if(n.plain.includes(w))s+=Math.min(n.plain.split(w).length-1,6)*.6;else return null}
-  if(n.k!=="conceito"&&n.k!=="raciocinio")s-=.5;if(isPrev(n)){if(!showPrev)return null;s-=1}return{n,s}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,8);
+  if(n.k!=="conceito"&&n.k!=="raciocinio")s-=.5;if(isPrev(n)){if(!showPrev||gone(n))return null;s-=1}return{n,s}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,8);
  const M=MAT||await loadMaterials();mhits=M.items.filter(it=>terms.every(w=>it.n.includes(w))).slice(0,6);
  act=0;renderHits();
 });
@@ -628,7 +737,7 @@ function buildGraph(){
  const zoom=d3.zoom().scaleExtent([.12,4]).on("zoom",e=>{g.attr("transform",e.transform);k=e.transform.k;labels()});
  svg.call(zoom).on("dblclick.zoom",null);
  const hint=()=>{$("#legend").style.opacity=0};svg.on("pointerdown.hint",hint);
- const vis=o=>(showPrev||!isPrev(o.n))&&!(mode==="area"&&o.n.fut)&&areaOK(o.n.a)&&(!perF||o.n.k==="inicio"||o.n.k==="raciocinio"||(o.n.p||[]).includes(perF));
+ const vis=o=>!gone(o.n)&&(showPrev||!isPrev(o.n))&&!(mode==="area"&&o.n.fut)&&areaOK(o.n.a)&&(!perF||o.n.k==="inicio"||o.n.k==="raciocinio"||(o.n.p||[]).includes(perF));
  function box(xs,pad){return[d3.min(xs,o=>o.x)-pad[0],d3.max(xs,o=>o.x)+pad[0],d3.min(xs,o=>o.y)-pad[1],d3.max(xs,o=>o.y)+pad[1]]}
  function zoomTo([x0,x1,y0,y1],maxS=1.6,dur=0){let s=Math.min(W()/(x1-x0),H()/(y1-y0),maxS);s=Math.max(s,.12);
   const t=d3.zoomIdentity.translate(W()/2-s*(x0+x1)/2,H()/2-s*(y0+y1)/2).scale(s);(dur?svg.transition().duration(dur):svg).call(zoom.transform,t)}
