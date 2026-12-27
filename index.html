@@ -241,7 +241,43 @@ a.wl:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
  .peek p{margin:2px 0 8px;font-size:13.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  .peek button{height:38px;padding:0 14px;border-radius:9px;border:0;background:var(--ink);color:var(--bg);font-weight:500;cursor:pointer}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- anotações ---------- */
+.lead,.body li,.body p,.body td{-webkit-tap-highlight-color:transparent}
+.apick{outline:2px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:4px;border-radius:4px}
+mark.am{--k:#f5b400;color:inherit;background:color-mix(in srgb,var(--k) 24%,transparent);box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--k) 75%,transparent);border-radius:2px;padding:1px 0;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.k-d{--k:#e0761a!important}.k-e{--k:#2c9a52!important}.k-l{--k:#7b4fd6!important}.k-m{--k:#f5b400!important}
+.an{display:block;margin:8px 0 12px;padding:9px 12px 10px;border:0;border-left:3px solid var(--k);border-radius:0 10px 10px 0;background:color-mix(in srgb,var(--k) 9%,var(--bg));font:400 15px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);text-align:left}
+.an .ah{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.an .ah b{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600}
+.an .ah b::before,.aty i{content:"";width:8px;height:8px;border-radius:50%;background:var(--k);flex:none}
+.an .ax{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:3px}
+.an .aq{display:block;margin-top:4px;font:italic 14px/1.45 "Source Serif 4",Georgia,serif;color:var(--mute);overflow-wrap:anywhere}
+.an .ab{margin-left:auto;display:flex;gap:4px}
+.an .ab button{min-height:34px;padding:0 9px;border:0;border-radius:8px;background:none;color:var(--ink);font-size:13px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.an.flash{animation:anf 1.3s ease}@keyframes anf{0%,60%{box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 55%,transparent)}100%{box-shadow:0 0 0 3px transparent}}
+.aed{display:block;margin:10px 0 14px;padding:12px;border:1px solid var(--k);border-radius:12px;background:var(--bg);box-shadow:0 6px 22px rgba(0,0,0,.1);font:400 15px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);scroll-margin:80px}
+.aed .aq{margin:0 0 8px;font:italic 14px/1.45 "Source Serif 4",Georgia,serif;color:var(--mute);overflow-wrap:anywhere}
+.aty{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.aty button{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:19px;border:1px solid var(--line);background:var(--bg);font-size:14px;cursor:pointer}
+.aty button[aria-pressed=true]{border-color:var(--k);background:color-mix(in srgb,var(--k) 15%,var(--bg));font-weight:600}
+.aed textarea{display:block;width:100%;min-height:92px;max-height:46vh;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:10px 12px;font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.aac{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.aac .del{margin-right:auto;color:light-dark(#b3265e,#f07aa8)}
+.abtn{height:42px;padding:0 15px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14.5px/1 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.abtn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.abar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;gap:6px;align-items:center;padding:6px;border-radius:15px;border:1px solid var(--line);background:var(--bg);box-shadow:0 10px 34px rgba(0,0,0,.28);max-width:calc(100vw - 20px)}
+.abar[hidden]{display:none}
+.abar svg,.agen .abtn svg{width:17px;height:17px;stroke:currentColor;vertical-align:-3px;margin-right:7px}
+.agen{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.agen h2{font:600 13px/1.3 "IBM Plex Sans",sans-serif;color:var(--mute);margin:0 0 8px}
+.agen p{font-size:14px;color:var(--mute);margin:0 0 10px}
+.toast.act{pointer-events:auto;z-index:70}.toast button{margin-left:12px;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px}
+.alist h3{font:600 16px/1.3 "IBM Plex Sans",sans-serif;margin:24px 0 6px}
+.alist .an{margin:8px 0}
+.afil{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+#annbtn b{font-weight:600}
+@media(max-width:400px){.aed .aty{gap:5px}.aed .aty button{padding:0 9px;gap:5px;font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #intro{position:fixed;inset:0;z-index:200;background:radial-gradient(120% 95% at 50% 38%,#ffffff 0%,#f1f4f9 62%,#e7ecf3 100%);transition:opacity .75s ease;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
 @media(prefers-color-scheme:dark){#intro{background:radial-gradient(120% 95% at 50% 38%,#152033 0%,#0b1018 60%,#06080c 100%)}}
 #intro canvas{position:absolute;inset:0;display:block;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
@@ -378,6 +414,7 @@ if(seen)el.style.display="none";else play();
    <button class="chip ghost" id="prevbtn" aria-pressed="true" aria-label="Prévias" hidden title="Mostrar ou esconder as prévias das disciplinas que você ainda vai cursar"><span class="pdot"></span><span class="lbl">Prévias</span></button>
    <div class="seg" id="pers"></div>
    <button class="chip ghost" id="idxbtn">Índice</button>
+   <button class="chip ghost" id="annbtn">Anotações</button>
   </div></div>
   <div class="rowwrap areaswrap"><div class="row areas">
    <span class="flabel">Áreas:</span>
@@ -450,7 +487,7 @@ const SYNC_FILE="cerebro/progresso.json",CK="cerebro-github-v1",PK="painel-githu
 let lastNote=store.get("cm-last",null),syncS="local",syncing=false,again=false,sT=null,deferredPrompt=null;
 const SL={local:["Só neste aparelho","var(--mute)"],sync:["Sincronizando…","#2f6fde"],ok:["Sincronizado","#2c9a52"],off:["Sem internet","var(--mute)"],err:["Erro ao sincronizar","#cf3f7a"],auth:["Reconectar","#cf3f7a"]};
 function conn(){const c=store.get(CK,null);if(c&&c.off)return null;if(c&&c.repo&&c.token)return c;const p=store.get(PK,null);return p&&p.repo&&p.token?{repo:p.repo,token:p.token,via:"painel"}:null}
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2600)}
+function toast(m){const t=$("#toast");t.classList.remove("act");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2600)}
 function setSync(s){syncS=s;const b=$("#syncbtn");b.querySelector(".t").textContent=SL[s][0];b.style.setProperty("--c",SL[s][1]);const d=$("#dlgc .st");if(d){d.style.setProperty("--c",SL[s][1]);d.lastChild.textContent=SL[s][0]}}
 const b64e=s=>{const b=new TextEncoder().encode(s);let o="";for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(o)};
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,"")),c=>c.charCodeAt(0)));
@@ -486,6 +523,7 @@ async function sync(){
    if(w.status===401||w.status===403){setSync("auth");return}
    if(w.status!==409&&w.status!==422)throw new Error("HTTP "+w.status);
   }
+  await syncAnn(c);
   setSync("ok");
  }catch(e){setSync(navigator.onLine===false?"off":"err")}
  finally{syncing=false;if(again){again=false;setTimeout(sync,400)}}
@@ -513,7 +551,7 @@ function syncDialog(msg){
  const c=conn(),p=store.get(PK,null);
  if(c){
   openDlg(`<h2 tabindex="-1" autofocus>Sincronização</h2><p class="st" style="--c:${SL[syncS][1]}"><i></i>${SL[syncS][0]}</p>
-   <p>Seu progresso (notas abertas e a última nota lida) fica salvo no repositório privado <b>${esc(c.repo)}</b>, no arquivo <b>cerebro/progresso.json</b>, e aparece igual em todos os aparelhos conectados.${c.via==="painel"?" Este aparelho usa a mesma conexão do Meu painel.":""}</p>
+   <p>Seu progresso e as suas anotações ficam salvos no repositório privado <b>${esc(c.repo)}</b>, na pasta <b>cerebro</b>, e aparecem iguais em todos os aparelhos conectados.${c.via==="painel"?" Este aparelho usa a mesma conexão do Meu painel.":""}</p>
    ${syncS==="auth"?'<p class="msg">O GitHub recusou o token (pode ter vencido). Desconecte e conecte de novo com um token novo.</p>':""}
    <div class="acts"><button class="btn ghost" id="dx">Desconectar este aparelho</button><button class="btn ghost" id="qrb">Conectar outro aparelho</button><button class="btn" id="sn">Sincronizar agora</button></div><div id="qra"></div>`);
   $("#sn").onclick=()=>sync();
@@ -522,7 +560,7 @@ function syncDialog(msg){
   return;
  }
  openDlg(`<h2 tabindex="-1" autofocus>Sincronizar entre aparelhos</h2>
-  <p>Sem conexão, o progresso (notas abertas e a última nota lida) fica só neste aparelho. Para ficar igual em todos, use o mesmo repositório privado e o mesmo token do seu <b>Meu painel</b>.</p>
+  <p>Sem conexão, o progresso e as anotações ficam só neste aparelho. Para ficar igual em todos, use o mesmo repositório privado e o mesmo token do seu <b>Meu painel</b>.</p>
   ${p&&p.token?'<div class="acts" style="justify-content:flex-start;margin:0 0 6px"><button class="btn" id="usep">Usar a conexão do Meu painel</button></div>':""}
   <form id="cf"><label for="cr">Repositório privado</label><input id="cr" value="${esc((p&&p.repo)||DEF_REPO)}" autocomplete="off">
   <label for="ct">Token do GitHub ou código de conexão</label><input id="ct" type="password" placeholder="github_pat_… ou código de outro aparelho" autocomplete="off">
@@ -554,6 +592,159 @@ $("#instbtn").onclick=async()=>{
  openDlg(`<h2 tabindex="-1" autofocus>Instalar no iPhone ou iPad</h2><ol><li>Abra este endereço no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li><li>Escolha <b>Adicionar à Tela de Início</b> e confirme.</li></ol><p>O Cérebro passa a abrir como app, em tela cheia, e funciona sem internet com a última versão que você abriu.</p><div class="acts"><button class="btn" data-close>Entendi</button></div>`)};
 $("#syncbtn").onclick=()=>syncDialog();
 
+/* ---------- anotações: presas a um trecho, a um item ou ao tópico inteiro ---------- */
+const ANN_FILE="cerebro/anotacoes.json",AK="cm-ann",DK="cm-ann-draft";
+const AT={d:["Dúvida","Qual é a dúvida?"],e:["Entendi","Explique com as suas palavras…"],l:["Lembrar","O que não pode esquecer?"],m:["Marcado",""]};
+const isA=v=>!!v&&typeof v==="object"&&typeof v.t==="number";
+const pencil='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>';
+let ANN=store.get(AK,{}),pend=null,edit=null,aFil="",selT=null;
+const kd=a=>AT[a.c]?a.c:"l";
+const live=()=>Object.entries(ANN).filter(([,a])=>isA(a)&&!a.del);
+const annOf=id=>live().filter(([,a])=>a.n===id).sort((x,y)=>x[1].d-y[1].d);
+function mergeAnn(o){let ch=false;Object.entries(o||{}).forEach(([k,v])=>{if(!isA(v))return;const l=ANN[k];if(!l||v.t>l.t||(v.t===l.t&&JSON.stringify(v)>JSON.stringify(l))){ANN[k]=v;ch=true}});return ch}
+function saveAnn(){mergeAnn(store.get(AK,{}));let ok=true;try{localStorage.setItem(AK,JSON.stringify(ANN))}catch(e){ok=false}
+ annCount();if(APP&&conn()){clearTimeout(sT);sT=setTimeout(sync,2000)}return ok}
+function putAnn(id,a){ANN[id]={...a,t:Math.max(Date.now(),((ANN[id]||{}).t||0)+1)};const ok=saveAnn();if(!ok)toast("Este aparelho não deixou salvar a anotação. Copie o texto antes de sair.");return ok}
+function annCount(){const k=live().length;$("#annbtn").innerHTML=`Anotações${k?` <b>${k}</b>`:""}`}
+function toastAct(m,l,f){const t=$("#toast");toast(m);t.classList.add("act");const b=document.createElement("button");b.textContent=l;t.append(b);clearTimeout(toast.t);
+ const end=()=>{t.classList.remove("on","act")};b.onclick=()=>{end();f()};toast.t=setTimeout(end,6000)}
+function delAnn(id){const old=ANN[id];putAnn(id,{n:old.n,d:old.d,del:1});edit=null;dropDraft();refreshAnn();toastAct(old.x?"Anotação apagada.":"Marcação removida.","Desfazer",()=>{putAnn(id,old);refreshAnn()})}
+/* arquivo próprio no repositório privado: vale a versão mais nova de cada anotação */
+async function syncAnn(c){
+ for(let i=0;i<4;i++){
+  const r=await gh(c,"/contents/"+ANN_FILE);let remote={},sha;
+  if(r.ok){const j=await r.json();sha=j.sha;let raw=j.content;
+   if(j.size&&!String(raw||"").trim()){const b=await gh(c,"/git/blobs/"+sha);if(!b.ok)throw new Error("HTTP "+b.status);raw=(await b.json()).content}
+   remote=JSON.parse(b64d(raw)).ann||{}}
+  else if(r.status!==404)throw new Error("HTTP "+r.status);
+  if(mergeAnn(store.get(AK,{}))|mergeAnn(remote)){saveLocal();annCount();refreshAnn()}
+  const can=o=>JSON.stringify(Object.entries(o).sort((a,b)=>a[0]<b[0]?-1:1));
+  if(can(ANN)===can(remote))return;
+  const w=await gh(c,"/contents/"+ANN_FILE,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Cérebro médico: anotações",content:b64e(JSON.stringify({ann:ANN},null,1)),...(sha?{sha}:{})})});
+  if(w.ok)return;if(w.status!==409&&w.status!==422)throw new Error("HTTP "+w.status);
+ }
+ throw new Error("conflito");
+}
+function saveLocal(){try{localStorage.setItem(AK,JSON.stringify(ANN))}catch(e){}}
+addEventListener("storage",e=>{if(e.key===AK&&mergeAnn(store.get(AK,{}))){annCount();refreshAnn()}});
+
+/* texto da nota com espaços unificados e o caminho de volta para cada letra */
+const SKIP=".an,.aed,.agen,summary";
+const roots=()=>[...document.querySelectorAll("#note>.lead,#note>.body")];
+function textMap(){let s="";const map=[];
+ roots().forEach(r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let x;if(s&&!s.endsWith(" ")){s+=" ";map.push(null)}
+  while(x=w.nextNode()){if(x.parentElement.closest(SKIP))continue;for(let i=0;i<x.data.length;i++){const ch=x.data[i];if(/\s/.test(ch)){if(s&&!s.endsWith(" ")){s+=" ";map.push([x,i])}}else{s+=ch;map.push([x,i])}}}});
+ return{s,map}}
+function anchorOf(range){const M=textMap();let a=-1,b=-1;
+ M.map.forEach((m,i)=>{if(!m)return;const c=range.comparePoint(m[0],m[1]),d=range.comparePoint(m[0],m[1]+1);if(c>=0&&d<=0&&c<=0){if(a<0)a=i;b=i}});
+ if(a<0)return null;while(a<b&&M.s[a]===" ")a++;while(b>a&&M.s[b]===" ")b--;
+ const q=M.s.slice(a,b+1);return q.trim()?{q,p:M.s.slice(Math.max(0,a-30),a),s:M.s.slice(b+1,b+31)}:null}
+function locate(M,a){if(!a.q)return null;let best=null,bs=-1,i=-1;
+ while((i=M.s.indexOf(a.q,i+1))>=0){const pre=M.s.slice(Math.max(0,i-30),i),suf=M.s.slice(i+a.q.length,i+a.q.length+30);let k=0;const p=a.p||"",s=a.s||"";
+  while(k<p.length&&k<pre.length&&p[p.length-1-k]===pre[pre.length-1-k])k++;let j=0;while(j<s.length&&j<suf.length&&s[j]===suf[j])j++;
+  if(k+j>bs){bs=k+j;best=[i,i+a.q.length-1]}}
+ return best}
+function wrap(M,[a,b],id,k){const seg=[];for(let i=a;i<=b;i++){const m=M.map[i];if(!m)continue;const l=seg[seg.length-1];if(l&&l[0]===m[0])l[2]=m[1]+1;else seg.push([m[0],m[1],m[1]+1])}
+ let last=null;seg.forEach(([x,s,e])=>{if(!x.data.slice(s,e).trim())return;let t=x;if(e<t.data.length)t.splitText(e);if(s)t=t.splitText(s);const mk=document.createElement("mark");mk.className="am k-"+k;mk.dataset.an=id;t.replaceWith(mk);mk.append(t);last=mk});return last}
+const BL="li,td,th,p,.lead,blockquote,.a,.q";
+function place(el,after){/* o cartão entra logo abaixo do item que contém o trecho */
+ const bq=after.closest("blockquote"),tb=after.closest(".tbl"),b=bq||tb||after.closest(BL)||after;
+ if(b.matches("li,.a")){b.append(el);return}
+ let r=b;while(r.nextElementSibling&&r.nextElementSibling.matches(".an,.aed"))r=r.nextElementSibling;r.after(el)}
+const dt=t=>new Date(t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit"});
+const cut=(s,n)=>s.length>n?s.slice(0,n).trimEnd()+"…":s;
+function card(id,a,o={}){const k=kd(a),e=document.createElement("div");e.className="an k-"+k;e.dataset.an=id;
+ e.innerHTML=`<div class="ah"><b>${AT[k][0]}</b><span>${dt(a.d)}</span><span class="ab">${o.list?`<button data-a="ver">Ver na nota</button>`:`${k==="d"?'<button data-a="ok">Já entendi</button>':""}<button data-a="ed">Editar</button>`}</span></div>${o.quote&&a.q?`<span class="aq">“${esc(cut(a.q,180))}”${o.lost?" (este trecho mudou no texto)":""}</span>`:""}${a.x?`<div class="ax">${esc(a.x)}</div>`:""}`;return e}
+function clearAnn(){document.querySelectorAll("#note .an,#note .aed,#note .agen").forEach(e=>e.remove());
+ document.querySelectorAll("#note mark.am").forEach(m=>{const p=m.parentNode;m.replaceWith(...m.childNodes);p.normalize()})}
+function renderAnn(){if(!cur||cur==="inicio")return;clearAnn();
+ const g=document.createElement("section");g.className="agen";const L=annOf(cur);
+ g.innerHTML=`<h2>Suas anotações</h2>${L.length?"":"<p>Toque num item do texto, ou selecione um trecho, para anotar ali mesmo.</p>"}<div class="gl"></div><button class="abtn" data-a="geral">${pencil}Anotar sobre o tópico</button>`;
+ $("#note .body").after(g);
+ L.forEach(([id,a])=>{if(!a.q){g.querySelector(".gl").append(card(id,a));return}
+  const M=textMap(),h=locate(M,a),last=h&&wrap(M,h,id,kd(a));
+  if(!last)g.querySelector(".gl").append(card(id,a,{quote:1,lost:1}));else if(a.x)place(card(id,a),last)});
+ if(edit&&edit.n===cur)drawEditor()}
+function refreshAnn(){if(location.hash.slice(1)==="anotacoes"){showAnn(true);return}
+ if(!cur||(edit&&$("#note .aed")))return;const r=$("#reader"),y=r.scrollTop,w=scrollY;renderAnn();r.scrollTop=y;if(isMobile())scrollTo(0,w)}
+
+/* editor no próprio lugar; o rascunho sobrevive se a página fechar */
+function saveDraft(){if(edit)store.set(DK,edit)}
+function dropDraft(){try{localStorage.removeItem(DK)}catch(e){}}
+function startEdit(e){if(edit&&$("#note .aed")&&(edit.x||"").trim()!==(edit.x0||"").trim()){$("#note .aed").scrollIntoView({block:"center"});toast("Salve ou cancele esta anotação antes de abrir outra.");return}
+ hideBar();edit={c:store.get("cm-ann-c","d"),x:"",...e};edit.x0=edit.x;if(!AT[edit.c]||edit.c==="m")edit.c="d";saveDraft();renderAnn();const t=$("#note .aed textarea");if(t){t.focus({preventScroll:true});t.setSelectionRange(t.value.length,t.value.length);t.closest(".aed").scrollIntoView({block:"center"})}}
+function drawEditor(){const el=document.createElement("form");el.className="aed k-"+edit.c;
+ el.innerHTML=`${edit.q?`<div class="aq">“${esc(cut(edit.q,140))}”</div>`:""}<div class="aty" role="group" aria-label="Tipo de anotação">${["d","e","l"].map(k=>`<button type="button" class="k-${k}" data-c="${k}" aria-pressed="${k===edit.c}"><i></i>${AT[k][0]}</button>`).join("")}</div>
+ <textarea aria-label="Sua anotação" placeholder="${AT[edit.c][1]}"></textarea><div class="aac">${edit.id?'<button type="button" class="abtn del" data-a="del">Apagar</button>':""}<button type="button" class="abtn" data-a="cancel">Cancelar</button><button class="abtn pri">Salvar</button></div>`;
+ const ta=el.querySelector("textarea");ta.value=edit.x;
+ const grow=()=>{ta.style.height="auto";ta.style.height=Math.max(92,ta.scrollHeight+2)+"px"};
+ ta.oninput=()=>{edit.x=ta.value;grow();saveDraft()};
+ ta.onkeydown=e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();el.requestSubmit()}else if(e.key==="Escape"&&ta.value.trim()===(edit.x0||"").trim()){edit=null;dropDraft();renderAnn()}};
+ el.querySelector(".aty").onclick=e=>{const b=e.target.closest("button");if(!b)return;edit.c=b.dataset.c;el.className="aed k-"+edit.c;ta.placeholder=AT[edit.c][1];el.querySelectorAll(".aty button").forEach(x=>x.setAttribute("aria-pressed",x===b));saveDraft();ta.focus()};
+ el.onsubmit=e=>{e.preventDefault();const x=ta.value.trim();if(!x){toast("Escreva algo antes de salvar.");ta.focus();return}
+  const id=edit.id||Date.now().toString(36)+Math.random().toString(36).slice(2,7),o=ANN[id]||{};
+  const ok=putAnn(id,{n:cur,nt:byId[cur].t,...(edit.q?{q:edit.q,p:edit.p||"",s:edit.s||""}:{}),c:edit.c,x,d:o.d||Date.now()});
+  store.set("cm-ann-c",edit.c);if(!ok)return;edit=null;dropDraft();renderAnn();flash(id);toast("Anotação salva.")};
+ let host=null;
+ if(edit.id&&(host=document.querySelector(`#note .an[data-an="${edit.id}"]`))){host.replaceWith(el)}
+ else if(edit.q){const h=locate(textMap(),edit),M=h&&textMap(),m=h&&M.map.slice(h[0],h[1]+1).filter(Boolean).pop();if(m)place(el,m[0].parentElement);else $("#note .agen .gl").append(el)}
+ else $("#note .agen .gl").append(el);
+ grow()}
+function flash(id){const e=document.querySelector(`#note .an[data-an="${id}"]`)||document.querySelector(`#note mark[data-an="${id}"]`);if(!e)return;const d=e.closest("details");if(d)d.open=true;e.classList.add("flash");e.scrollIntoView({block:"center"});setTimeout(()=>e.classList.remove("flash"),1400)}
+
+/* barra que aparece ao tocar num item ou selecionar um trecho */
+const abar=document.createElement("div");abar.className="abar";abar.hidden=true;abar.setAttribute("role","toolbar");abar.setAttribute("aria-label","Anotar");document.body.append(abar);
+abar.addEventListener("pointerdown",e=>e.preventDefault());
+function hideBar(){pend=null;abar.hidden=true;document.querySelectorAll(".apick").forEach(e=>e.classList.remove("apick"))}
+function showBar(p){hideBar();pend=p;if(p.el)p.el.classList.add("apick");
+ abar.innerHTML=p.id?`<button class="abtn pri" data-b="nota">${pencil}Anotar</button><button class="abtn" data-b="rm">Tirar marca</button>`:`<button class="abtn pri" data-b="nota">${pencil}Anotar</button><button class="abtn" data-b="marca">Só marcar</button>`;
+ abar.hidden=false;const r=$("#reader").getBoundingClientRect();abar.style.left=(r.left+r.width/2)+"px"}
+abar.onclick=e=>{const b=e.target.closest("button");if(!b||!pend)return;const p=pend;getSelection().removeAllRanges();
+ if(b.dataset.b==="nota")startEdit(p.id?{...ANN[p.id],id:p.id,c:"d"}:{n:cur,q:p.q,p:p.p,s:p.s});
+ else if(b.dataset.b==="rm"){hideBar();delAnn(p.id)}
+ else{hideBar();const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);if(putAnn(id,{n:cur,nt:byId[cur].t,q:p.q,p:p.p,s:p.s,c:"m",x:"",d:Date.now()})){refreshAnn();toast("Trecho marcado.")}}};
+const inText=x=>{const e=x&&(x.nodeType===1?x:x.parentElement);return!!e&&!e.closest(SKIP)&&roots().some(r=>r.contains(e))};
+document.addEventListener("selectionchange",()=>{clearTimeout(selT);selT=setTimeout(()=>{const s=getSelection();
+ if(!s.rangeCount||s.isCollapsed){if(pend&&pend.sel)hideBar();return}
+ if(!cur||cur==="inicio"||!inText(s.anchorNode)||(edit&&$("#note .aed")&&document.activeElement?.closest(".aed")))return;
+ const a=anchorOf(s.getRangeAt(0));if(a)showBar({...a,sel:1})},220)});
+document.addEventListener("click",e=>{const t=e.target;if(t.closest(".abar"))return;
+ const s=getSelection();if(!s.isCollapsed&&inText(s.anchorNode))return;
+ const an=t.closest("#note .an"),ac=t.closest("[data-a]");
+ if(ac&&t.closest("#note")){const id=an&&an.dataset.an,k=ac.dataset.a;
+  if(k==="geral")startEdit({n:cur});
+  else if(k==="ed")startEdit({...ANN[id],id});
+  else if(k==="ok"){startEdit({...ANN[id],id,c:"e"})}
+  else if(k==="ver"){goAnn=id;location.hash=ANN[id].n}
+  else if(k==="del"){const id2=edit&&edit.id;if(id2)delAnn(id2)}
+  else if(k==="cancel"){const lost=edit&&edit.x.trim()!==(edit.x0||"").trim()?{...edit}:null;edit=null;dropDraft();renderAnn();if(lost)toastAct("Texto descartado.","Desfazer",()=>{if(cur!==lost.n)return;edit=lost;saveDraft();renderAnn()})}
+  return}
+ if(t.closest("a,button,input,textarea,summary,.an,.aed")||!cur||cur==="inicio"||!inText(t)){hideBar();return}
+ const m=t.closest("mark.am");
+ if(m){const id=m.dataset.an,a=ANN[id];if(a&&a.x)flash(id);else showBar({id});return}
+ const b=t.closest("li,td,.lead,.q")||t.closest("p,.a");
+ if(!b||(pend&&pend.el===b)){hideBar();return}
+ const r=document.createRange();r.selectNodeContents(b);const sub=b.querySelector("ul,ol,.an,.aed");if(sub)r.setEndBefore(sub);
+ const a=anchorOf(r);if(a)showBar({...a,el:b})});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!abar.hidden)hideBar()});
+let goAnn=null;
+function annOpened(id){hideBar();edit=null;const d=store.get(DK,null);if(d&&d.n===id&&(d.x||"").trim()!==(d.x0||"").trim())edit=d;
+ renderAnn();if(goAnn){const g=goAnn;goAnn=null;setTimeout(()=>flash(g),60)}}
+
+function showAnn(keep){
+ cur=null;edit=null;hideBar();G&&G.select(null);document.title="Suas anotações · Cérebro médico";
+ const all=live(),cnt=k=>all.filter(([,a])=>kd(a)===k).length;if(aFil&&!cnt(aFil))aFil="";
+ const L=all.filter(([,a])=>!aFil||kd(a)===aFil).sort((x,y)=>y[1].t-x[1].t),by=new Map();L.forEach(x=>{const n=x[1].n;if(!by.has(n))by.set(n,[]);by.get(n).push(x)});
+ $("#note").innerHTML=`<div class="topnav"><button data-go="inicio">Início</button><button data-go="indice">Índice</button></div><h1>Suas anotações</h1>
+ <p class="lead">${all.length?`${all.length} ${all.length===1?"anotação":"anotações"}, das mais recentes para as mais antigas.`:"Abra uma nota, toque num item ou selecione um trecho e escolha Anotar. Tudo o que você escrever aparece aqui também."}</p>
+ ${all.length?`<div class="afil aty"><button data-f="" aria-pressed="${!aFil}">Todas</button>${Object.keys(AT).filter(cnt).map(k=>`<button class="k-${k}" data-f="${k}" aria-pressed="${aFil===k}"><i></i>${{d:"Dúvidas",e:"Entendi",l:"Lembrar",m:"Marcados"}[k]} ${cnt(k)}</button>`).join("")}</div>`:""}<div class="alist"></div>`;
+ const box=$("#note .alist");by.forEach((v,n)=>{const h=document.createElement("h3");h.innerHTML=byId[n]?`<a href="#${n}">${esc(byId[n].t)}</a>`:esc(v[0][1].nt||n);box.append(h);v.forEach(([id,a])=>{const c=card(id,a,{quote:1,list:1});if(!byId[n])c.querySelector(".ab").remove();box.append(c)})});
+ $("#note").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+ const f=$("#note .afil");if(f)f.onclick=e=>{const b=e.target.closest("button");if(b){aFil=b.dataset.f;showAnn(true)}};
+ if(!keep){const r=$("#reader");if(isMobile())r.scrollIntoView({block:"start"});else r.scrollTop=0}
+}
+$("#annbtn").onclick=()=>{location.hash="anotacoes"};annCount();
+
 /* ---------- aba Prepare-se: roteiro de férias para o próximo período ---------- */
 function prepTarget(){const tp=maxSeen+1;return N.some(n=>n.k==="previa"&&n.pk==="mod"&&n.p[0]===tp&&!gone(n))?tp:0}
 function prepCard(){const tp=prepTarget();if(!tp)return"";const ids=prepTaskIds();const d=ids.filter(t=>taskOn(t)).length;
@@ -571,7 +762,7 @@ function prepRev(m){return m.l.map(x=>byId[x]).filter(x=>x&&!isPrev(x)&&(x.k==="
 function prepTaskIds(){const tp=prepTarget();if(!tp)return[];const out=[];prepWeeks(tp).forEach((w,i)=>{w.m.forEach(m=>{prepRev(m).forEach(x=>out.push(`r:${m.id}:${x.id}`));(m.pq||[]).forEach((b,j)=>out.push(`b:${m.id}:${j}`));(m.ref||[]).forEach((r,j)=>out.push(`l:${m.id}:${j}`))});if(w.d)out.push(`d:${tp}:${i}`)});return out}
 function showPrep(keep){
  const tp=prepTarget();if(!tp){open("inicio");return}
- cur=null;G&&G.select(null);document.title=`Prepare o ${tp}º · Cérebro médico`;
+ hideBar();cur=null;G&&G.select(null);document.title=`Prepare o ${tp}º · Cérebro médico`;
  const ws=prepWeeks(tp),day=864e5,today=new Date();today.setHours(0,0,0,0);
  let p0=store.get("cm-plan0-"+tp,null);if(!p0){const m=new Date(today);m.setDate(m.getDate()-((m.getDay()+6)%7));p0=m.getFullYear()+"-"+String(m.getMonth()+1).padStart(2,"0")+"-"+String(m.getDate()).padStart(2,"0");store.set("cm-plan0-"+tp,p0)}
  const base=new Date(p0+"T00:00:00"),curW=Math.floor((today-base)/(7*day));
@@ -638,7 +829,7 @@ function loadMaterials(){
  return matPromise;
 }
 
-function route(){const h=decodeURIComponent(location.hash.slice(1));$("#prepbtn").setAttribute("aria-pressed",h==="preparar");if(h==="indice"){showIndex();return}if(h==="preparar"){showPrep();return}open(byId[h]?h:"inicio")}
+function route(){const h=decodeURIComponent(location.hash.slice(1));$("#prepbtn").setAttribute("aria-pressed",h==="preparar");if(h==="indice"){showIndex();return}if(h==="preparar"){showPrep();return}if(h==="anotacoes"){showAnn();return}open(byId[h]?h:"inicio")}
 
 function buildBar(){
  $("#mode").querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.m===mode);b.onclick=()=>{mode=b.dataset.m;store.set("cm-mode",mode);$("#mode").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));G&&G.setMode(mode)}});
@@ -693,7 +884,7 @@ function open(id){
  if(gone(n)){const rl=n.l.map(x=>byId[x]).filter(x=>x&&!isPrev(x)&&x.p.includes(n.p[0]));newsHTML+=`<div class="subst">${n.out==="p"?"Você já passou deste período, então esta prévia saiu do mapa.":n.out==="m"?"Todos os temas desta disciplina já têm notas feitas com o seu material, então esta prévia saiu do mapa.":"O material de verdade deste tema já chegou ao seu Drive, então esta prévia foi substituída."}${rl.length?` Veja as notas: ${rl.map(x=>`<a class="wl" href="#${x.id}" style="--c:${COL[x.a]}">${esc(x.t)}</a>`).join(", ")}.`:""}</div>`}
  if(id==="inicio"&&news.length){newsHTML+=`<div class="news"><b>Novidades do Drive</b><ul>${news.slice(-5).reverse().map(u=>`<li>${esc(u.d)}: ${esc(u.s)}</li>`).join("")}</ul></div>`}
  $("#note").innerHTML=`
-  <div class="topnav">${id!=="inicio"?'<button data-go="inicio">Início</button>':''}<button data-go="indice">Índice</button></div>
+  <div class="topnav">${id!=="inicio"?'<button data-go="inicio">Início</button>':''}<button data-go="indice">Índice</button><button data-go="anotacoes">Anotações</button></div>
   <div class="crumbs"><span class="pill" style="--c:${c}">${dotHTML(c)}${esc(n.a)}</span><span>${esc(n.k==="previa"?"Prévia · "+n.d:n.k==="conceito"||n.k==="mapa"?n.d:KIND[n.k]||n.k)}${esc(per)}</span>${pv?'<span class="ptag">prévia</span>':""}</div>
   <h1>${esc(n.t)}</h1>${n.r?`<p class="lead">${esc(n.r)}</p>`:""}${newsHTML}
   <div class="body">${n.h.replace(/<table>/g,'<div class="tbl"><table>').replace(/<\/table>/g,"</table></div>")}</div>
@@ -706,6 +897,7 @@ function open(id){
  qaify($("#note .body"));
  $("#note").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
  if(n.m)loadMaterials().then(M=>{if(cur===id)renderMats(n,M)});
+ annOpened(id);
  const r=$("#reader");
  if(isMobile()){if(window.__fromLink)r.scrollIntoView({block:"start"})}else r.scrollTop=0;
  window.__fromLink=false;
@@ -739,7 +931,7 @@ function renderMats(n,M){
 }
 
 function showIndex(){
- cur=null;G&&G.select(null);document.title="Índice · Cérebro médico";
+ hideBar();cur=null;G&&G.select(null);document.title="Índice · Cérebro médico";
  const L=(f)=>N.filter(f).sort((a,b)=>a.t.localeCompare(b.t,"pt")).map(n=>`<li><a href="#${n.id}" class="${visited.has(n.id)?"seen":""}">${esc(n.t)}</a></li>`).join("");
  let html=areaOK("Raciocínio clínico")?`<h3>${dotHTML(COL["Raciocínio clínico"])}Raciocínio clínico</h3><ul>${L(n=>n.k==="raciocinio")}</ul>`:"";
  for(let p=1;p<=(showPrev?PMAX:maxSeen);p++){
@@ -765,18 +957,20 @@ function showIndex(){
 $("#reader").addEventListener("click",e=>{if(e.target.closest("a[href^='#']"))window.__fromLink=true});
 
 /* ---------- busca ---------- */
-const q=$("#q"),res=$("#res");let hits=[],mhits=[],act=0;
+const q=$("#q"),res=$("#res");let hits=[],mhits=[],ahits=[],act=0;
 q.addEventListener("focus",()=>loadMaterials());
 q.addEventListener("input",async()=>{
  const v=norm(q.value.trim());if(v.length<2){res.classList.remove("on");return}
  const terms=v.split(/\s+/);
  hits=N.map(n=>{const t=norm(n.t);let s=0;for(const w of terms){if(t.includes(w))s+=t.startsWith(w)?12:8;else if(n.g.some(g=>norm(g).includes(w)))s+=4;else if(n.plain.includes(w))s+=Math.min(n.plain.split(w).length-1,6)*.6;else return null}
   if(n.k!=="conceito"&&n.k!=="raciocinio")s-=.5;if(isPrev(n)){if(!showPrev||gone(n))return null;s-=1}return{n,s}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,8);
+ ahits=live().filter(([,a])=>byId[a.n]&&terms.every(w=>norm((a.x||"")+" "+(a.q||"")).includes(w))).slice(0,4);
  const M=MAT||await loadMaterials();mhits=M.items.filter(it=>terms.every(w=>it.n.includes(w))).slice(0,6);
  act=0;renderHits();
 });
 function renderHits(){
  let h=hits.length?`<div class="grp">Notas</div>`+hits.map((x,i)=>`<button class="${i===act?"act":""}" data-id="${x.n.id}">${dotHTML(COL[x.n.a])}<span><b>${esc(x.n.t)}</b><small>${esc(isPrev(x.n)?"Prévia · "+(x.n.d||"")+" · "+ordP(x.n.p[0]):x.n.d)}</small></span></button>`).join(""):"";
+ if(ahits.length)h+=`<div class="grp">Suas anotações</div>`+ahits.map(([id,a])=>`<button data-id="${a.n}" data-an="${id}">${dotHTML({d:"#e0761a",e:"#2c9a52",l:"#7b4fd6",m:"#f5b400"}[kd(a)])}<span><b>${esc(cut(a.x||a.q,90))}</b><small>${esc(byId[a.n].t)}</small></span></button>`).join("");
  if(mhits.length)h+=`<div class="grp">Arquivos no Drive</div>`+mhits.map(it=>`<a href="${esc(it[2])}" target="_blank" rel="noopener">${extIcon.replace("<svg",'<svg style="width:16px;height:16px;flex:none;margin-top:3px;stroke:var(--mute)"')}<span><b>${esc(it[1])}</b><small>${esc((MAT.folders[it[0]]||{}).label||"")}</small></span></a>`).join("");
  res.innerHTML=h||'<div class="grp">Nada encontrado</div>';res.classList.add("on");
 }
@@ -784,7 +978,7 @@ q.addEventListener("keydown",e=>{if(!res.classList.contains("on"))return;
  if(e.key==="ArrowDown"){act=Math.min(act+1,hits.length-1);renderHits();e.preventDefault()}
  else if(e.key==="ArrowUp"){act=Math.max(act-1,0);renderHits();e.preventDefault()}
  else if(e.key==="Enter"&&hits[act])go(hits[act].n.id);else if(e.key==="Escape")res.classList.remove("on")});
-res.addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b)go(b.dataset.id)});
+res.addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;const an=b.dataset.an;if(an&&cur===b.dataset.id){res.classList.remove("on");q.value="";flash(an);return}goAnn=an||null;go(b.dataset.id)});
 function go(id){res.classList.remove("on");q.value="";q.blur();window.__fromLink=true;location.hash=id}
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.classList.remove("on")});
 document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus()}});
